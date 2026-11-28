@@ -1,0 +1,436 @@
+<title>Toon Logic 30 Days</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: brand header band, then a week grid (Mon–Sun) beside a sticky detail panel; stacks to a list on phones. */
+:root {
+  --bg: #eceef6; --surface: #ffffff; --surface-2: #f5f4fa; --ink: #2f232e; --muted: #6b6278; --line: #d9d6e4;
+  --gold: #f2c640; --gold-ink: #2f232e; --violet: #3a2a5a; --focus: #7a4ab0;
+  --t-true: #3f6fc0; --t-loop: #24806a; --t-alien: #7a4ab0; --t-why: #c8681e; --t-fable: #c0343c; --t-orig: #1b8494;
+  --s0: #9a93a6; --s1: #7a4ab0; --s2: #3f6fc0; --s3: #b88a10; --s4: #1b8494; --s5: #24806a;
+  --display: "Poppins", "Avenir Next", "Segoe UI", sans-serif;
+  --body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --shadow: 0 1px 2px rgba(47,35,46,.06), 0 6px 20px rgba(47,35,46,.06);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #17131e; --surface: #221c2b; --surface-2: #2a2335; --ink: #f1ecf6; --muted: #a99fb8; --line: #3a3248;
+  --gold: #f2c640; --gold-ink: #2f232e; --violet: #c3adf0; --focus: #c3adf0;
+  --t-true: #7fa6ec; --t-loop: #5cc59c; --t-alien: #b48ae6; --t-why: #f0a160; --t-fable: #ee7a80; --t-orig: #5cc8d6;
+  --s0: #8a8296; --s1: #b48ae6; --s2: #7fa6ec; --s3: #f2c640; --s4: #5cc8d6; --s5: #5cc59c;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #17131e; --surface: #221c2b; --surface-2: #2a2335; --ink: #f1ecf6; --muted: #a99fb8; --line: #3a3248;
+  --gold: #f2c640; --gold-ink: #2f232e; --violet: #c3adf0; --focus: #c3adf0;
+  --t-true: #7fa6ec; --t-loop: #5cc59c; --t-alien: #b48ae6; --t-why: #f0a160; --t-fable: #ee7a80; --t-orig: #5cc8d6;
+  --s0: #8a8296; --s1: #b48ae6; --s2: #7fa6ec; --s3: #f2c640; --s4: #5cc8d6; --s5: #5cc59c;
+  --shadow: 0 1px 2px rgba(0,0,0,.3), 0 6px 20px rgba(0,0,0,.25); color-scheme: dark }
+
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); margin: 0 }
+.wrap { max-width: 1280px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)) }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0 }
+button, input, textarea, select { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px }
+
+/* header */
+.top { padding-block: 28px 18px }
+.brand { display: flex; align-items: center; gap: 16px; flex-wrap: wrap }
+.logo { display: flex; align-items: baseline; font-family: var(--display); font-weight: 800; font-size: 34px; letter-spacing: .5px; line-height: 1 }
+.eyes { display: inline-flex; gap: 3px; margin: 0 1px; position: relative; top: 2px }
+.eye { width: 26px; height: 26px; border-radius: 50%; background: #fbf8f2; border: 3px solid var(--ink); position: relative }
+.eye::after { content: ""; position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #2f232e; top: 7px; left: 10px }
+.eye.r::before { content: ""; position: absolute; width: 22px; height: 5px; border-radius: 4px; background: var(--ink); top: -11px; left: 1px; transform: rotate(-14deg) }
+.brand h1 { font-size: 15px; font-weight: 600; color: var(--muted); font-family: var(--body); letter-spacing: .04em; text-transform: uppercase }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; min-width: 0 }
+.fact .k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600 }
+.fact .v { font-weight: 600; margin-top: 2px }
+.fact .s { color: var(--muted); font-size: 13px }
+.fact input[type=date] { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 4px 8px; margin-top: 4px }
+.progress { margin-top: 14px; display: flex; flex-direction: column; gap: 8px }
+.bar { display: flex; height: 10px; border-radius: 99px; overflow: hidden; background: var(--surface-2); border: 1px solid var(--line) }
+.bar span { display: block; height: 100% }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: var(--muted) }
+.legend b { color: var(--ink); font-variant-numeric: tabular-nums }
+.dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; vertical-align: 1px }
+.note-line { font-size: 13px; color: var(--muted) }
+
+/* filters */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; padding-block: 10px 14px }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; font-size: 13px; font-weight: 500; cursor: pointer }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+
+/* layout */
+.main { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 20px; align-items: start; padding-bottom: 40px }
+.cal { min-width: 0 }
+.dow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; padding: 0 2px 6px }
+.week { margin-bottom: 14px }
+.week-h { font-size: 12px; color: var(--muted); font-weight: 600; margin: 0 2px 6px }
+.grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px }
+.cell { min-width: 0; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 9px 9px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-height: 148px; position: relative }
+.cell::before { content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0; background: var(--tc) }
+.cell:hover { border-color: var(--muted) }
+.cell[aria-current="true"] { border-color: var(--ink); box-shadow: var(--shadow) }
+.cell.dim { opacity: .35 }
+.cell.blank { visibility: hidden }
+.c-date { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; font-size: 12px; color: var(--muted); white-space: nowrap }
+.c-date b { font-family: var(--display); font-size: 17px; color: var(--ink) }
+.type { font-size: 11px; font-weight: 600; color: var(--tc); text-transform: uppercase; letter-spacing: .05em }
+.c-title { font-weight: 600; font-size: 13.5px; line-height: 1.3; overflow-wrap: anywhere }
+.pill { margin-top: auto; align-self: flex-start; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--sc); color: var(--sc); white-space: nowrap }
+.pill.solid { background: var(--sc); color: var(--surface) }
+.holiday { font-size: 10.5px; font-weight: 600; color: var(--t-fable) }
+
+/* detail */
+.panel { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 12px); background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow); padding: 18px; display: flex; flex-direction: column; gap: 16px; max-height: calc(100vh - 24px); overflow: auto; min-width: 0 }
+.p-head { display: flex; flex-direction: column; gap: 6px }
+.p-meta { font-size: 13px; color: var(--muted) }
+.p-head h2 { font-size: 22px; line-height: 1.2 }
+.sec { display: flex; flex-direction: column; gap: 6px }
+.sec > .k { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600 }
+.hook { border-left: 3px solid var(--gold); padding: 4px 0 4px 12px; font-size: 15px }
+.times { display: grid; grid-template-columns: max-content minmax(0, 1fr); margin: 0; gap: 2px 12px; font-size: 14px; font-variant-numeric: tabular-nums }
+.times dt { color: var(--muted) }
+.times dd { margin: 0; font-weight: 500 }
+.times dd.hl { font-weight: 700 }
+.stages { display: flex; flex-wrap: wrap; gap: 6px }
+.stage { border: 1px solid var(--line); background: var(--surface-2); border-radius: 8px; padding: 5px 9px; font-size: 12.5px; font-weight: 600; cursor: pointer }
+.stage[aria-pressed="true"] { background: var(--sc); border-color: var(--sc); color: var(--surface) }
+.stage:disabled { cursor: not-allowed; opacity: .55 }
+.copybox { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; white-space: pre-wrap; overflow-wrap: anywhere }
+.copyrow { display: flex; justify-content: space-between; align-items: center; gap: 8px }
+.copybtn { border: 1px solid var(--line); background: var(--surface); border-radius: 7px; padding: 2px 10px; font-size: 12px; font-weight: 600; cursor: pointer }
+.kv { font-size: 14px }
+.kv .lbl { color: var(--muted) }
+textarea { width: 100%; min-height: 70px; resize: vertical; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; font-size: 14px }
+.status-msg { font-size: 12.5px; color: var(--muted) }
+
+/* every-video checklist */
+.extra { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; padding-bottom: 48px }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; min-width: 0 }
+.card h3 { font-size: 16px; margin-bottom: 8px }
+.card ol, .card ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 5px; font-size: 14px }
+.card p { margin: 0 0 8px; font-size: 14px }
+.mix { width: 100%; border-collapse: collapse; font-size: 14px }
+.mix td { padding: 5px 0; border-bottom: 1px solid var(--line) }
+.mix td:first-child { color: var(--muted); width: 48px; font-weight: 600 }
+
+@media (max-width: 1020px) { .main { grid-template-columns: minmax(0, 1fr) } .panel { position: static; max-height: none } }
+@media (max-width: 680px) {
+  .dow { display: none }
+  .grid { grid-template-columns: minmax(0, 1fr) }
+  .cell { min-height: 0; padding-left: 14px }
+  .cell.blank { display: none }
+  .logo { font-size: 28px }
+}
+@media (prefers-reduced-motion: no-preference) { .cell, .chip, .stage { transition: border-color .15s, background-color .15s, opacity .15s } }
+</style>
+
+<header class="top wrap">
+  <div class="brand">
+    <div class="logo" aria-label="Toon Logic">T<span class="eyes" aria-hidden="true"><span class="eye"></span><span class="eye r"></span></span>N&nbsp;LOGIC</div>
+    <h1>30-day posting calendar</h1>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">Start date (Day 1)</div><input type="date" id="start" aria-label="Start date"><div class="s" id="range"></div></div>
+    <div class="fact"><div class="k">Post every day at</div><div class="v" id="post-rule">11:30 PM Sri Lanka</div><div class="s" id="post-sub">1:00 PM US East · 10:00 AM US West · 6:00 PM UK</div></div>
+    <div class="fact"><div class="k">Voice</div><div class="v">Mike (ElevenLabs)</div><div class="s">zfc8CJQpe8Kqyl0vvCzo · eleven_v4 · 1 take</div></div>
+    <div class="fact"><div class="k">Page intro</div><div class="s">Weird true stories and twisted fables, told as 60-second cartoons. New video every day! 🎬</div></div>
+  </div>
+  <div class="progress">
+    <div class="bar" id="bar" role="img" aria-label="Production progress"></div>
+    <div class="legend" id="legend"></div>
+    <div class="note-line" id="sync">Loading saved progress…</div>
+  </div>
+</header>
+
+<div class="wrap"><div class="filters" id="filters" role="group" aria-label="Filter by type"></div></div>
+
+<main class="main wrap">
+  <section class="cal" aria-label="Calendar">
+    <div class="dow" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    <div id="weeks"></div>
+  </section>
+  <aside class="panel" id="panel" aria-live="polite"></aside>
+</main>
+
+<section class="extra wrap" aria-label="Reference">
+  <div class="card">
+    <h3>Every video, step by step</h3>
+    <ol>
+      <li>Script: hook in the first 2 s, short escalation beats, a "You see," explanation, twist last line</li>
+      <li>Fact-check true stories; mark invented dialogue as dramatised</li>
+      <li>Title, description and tags (below each day)</li>
+      <li>Voice: one ElevenLabs take with Mike, then Whisper word timings</li>
+      <li>New art if needed, approved from a preview sheet</li>
+      <li>Storyboard, then check every still: backgrounds, empty shots, floating characters, signs, cut faces</li>
+      <li>Render, join, check (must say CHECK PASSED), look at frames from the final video</li>
+      <li>Commit to GitHub</li>
+      <li>Schedule in Meta Business Suite; upload the same file to YouTube Shorts, TikTok and Instagram</li>
+      <li>Reply to comments in the first hour</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Weekly mix</h3>
+    <table class="mix"><tbody>
+      <tr><td>Mon</td><td><span class="dot" style="background:var(--t-true)"></span>True story</td></tr>
+      <tr><td>Tue</td><td><span class="dot" style="background:var(--t-loop)"></span>Loophole</td></tr>
+      <tr><td>Wed</td><td><span class="dot" style="background:var(--t-alien)"></span>Alien Shop (series)</td></tr>
+      <tr><td>Thu</td><td><span class="dot" style="background:var(--t-why)"></span>Why does this exist?</td></tr>
+      <tr><td>Fri</td><td><span class="dot" style="background:var(--t-true)"></span>True story</td></tr>
+      <tr><td>Sat</td><td><span class="dot" style="background:var(--t-fable)"></span>Fable remix</td></tr>
+      <tr><td>Sun</td><td><span class="dot" style="background:var(--t-orig)"></span>Original fable + "what next?" question</td></tr>
+    </tbody></table>
+  </div>
+  <div class="card">
+    <h3>Growth habits</h3>
+    <ul>
+      <li>After 2–3 weeks, check Insights → Audience for when followers are online and which countries watch, then move the slot</li>
+      <li>When the clocks change (US Mar 14, UK Mar 28, 2027) post one hour earlier: the times on each day update by themselves</li>
+      <li>Sunday's question in the description feeds next month's stories</li>
+      <li>Never repost with another app's watermark</li>
+      <li>Cost: about $0.45 per voice, about $3 a week</li>
+    </ul>
+  </div>
+</section>
+
+<script>
+const TYPES = {
+  true:  { label: "True story", c: "--t-true" },
+  loop:  { label: "Loophole", c: "--t-loop" },
+  alien: { label: "Alien Shop", c: "--t-alien" },
+  why:   { label: "Why does this exist?", c: "--t-why" },
+  fable: { label: "Fable remix", c: "--t-fable" },
+  orig:  { label: "Original fable", c: "--t-orig" },
+};
+const STAGES = ["Idea", "Scripted", "Voiced", "Rendered", "Scheduled", "Posted"];
+const DEFAULT_START = "2026-12-07";
+const FOLLOW = "Follow Toon Logic for a new weird story every day!";
+
+// day plan: [type, title, hook, twist, art, factNote, fbTitle, desc, tags, folder?, holiday?]
+const PLAN = [
+ ["true","The Man Who Sold the Eiffel Tower","In 1925, a man sold the Eiffel Tower. He didn't own it.","He came back and tried to sell it again. \"Still not for sale. Probably.\"","Built: Paris street. Existing: boss (Lustig), workers (dealers), office, newspaper, cop.","Checked: Lustig, the scrap-dealer meeting, André Poisson, Austria, the second attempt. No sale amount (sources disagree).","He Sold the Eiffel Tower… and He Didn't Own It","In 1925, a con man sold the Eiffel Tower to a scrap dealer. Then he came back and tried to do it again. 🗼\nThe wildest con in history, in 60 seconds. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #History #Paris #ConArtist #ToonLogic","Victor Lustig, Eiffel Tower, con man, true story, history, Paris, scam, weird history, animated story, cartoon, Toon Logic","projects/week01/1-mon-eiffel-tower"],
+ ["loop","The Pudding Guy","In 1999, a man bought twelve thousand cups of pudding. Not to eat. To fly.","The greatest travel hack in history is a cup of chocolate pudding.","Built: supermarket, pudding cup, plane ticket. Existing: worker, cashier, kitchen.","Checked: 12,150 cups, 500 miles per 10 barcodes (doubled early), ~1.25 million miles, about $3,000, pudding donated.","He Bought 12,000 Puddings to Fly for Free","One man bought 12,150 cups of chocolate pudding. Not to eat. To fly. ✈️🍮\nHow a $3,000 grocery run turned into over a million airline miles. True story, dramatised.\n"+FOLLOW+"\n#Loophole #TravelHack #TrueStory #Animation #ToonLogic","David Phillips, pudding guy, frequent flyer miles, loophole, travel hack, true story, airline miles, life hack, animated story, cartoon, Toon Logic","projects/week01/2-tue-pudding-guy"],
+ ["alien","The 99-Cent Planet (Alien Shop #1)","In a shop at the edge of space, the Earth costs ninety-nine cents.","Earth isn't the cheapest planet in the shop. It's the best-seller.","Ready: planet shop, kitchen, street, prehistoric. Already rendered.","Original fable, nothing to check.","Why Earth Costs Only 99 Cents","In a shop at the edge of space, Earth costs 99¢. A kid bought it. Big mistake. 🌍\nFind out why it's the cheapest planet on the shelf, and the best-seller.\n"+FOLLOW+"\n#Cartoon #Animation #Funny #Earth #ToonLogic","Earth for sale, 99 cents, planet shop, funny cartoon, animated short, sci-fi comedy, story time, fable, Toon Logic","projects/99-cent-planet"],
+ ["why","Why Brits and Americans Drive on Different Sides","Brits drive on the left. Americans drive on the right. And the story goes, it started with a sword.","You might be obeying a knight who's been dead for 700 years.","Built: horse, freight wagon, emperor (Napoleon). Existing: knight, castle, desert road, street.","Sword explanation is folklore (\"the story goes\"); wagon story widely repeated; Napoleon spread and Britain's 1835 law checked.","Why the UK Drives on the Left and the US on the Right","Brits drive on the left. Americans drive on the right. And the story starts with a sword. ⚔️🚗\nKnights, giant wagons and Napoleon explain your daily drive. Which side do you drive on? 👇\n"+FOLLOW+"\n#History #DidYouKnow #UK #USA #ToonLogic","driving on the left, driving on the right, UK vs USA, why the UK drives on the left, history of roads, Napoleon, knights, did you know, animated explainer, cartoon, Toon Logic","projects/week01/4-thu-driving-sides"],
+ ["true","The Great Emu War","In 1932, Australia went to war with birds. And the birds won.","The emu was already on the coat of arms. It's still there. Undefeated.","Built: emu, soldier, truck with gun. Existing: field, desert, worker (farmer).","Checked: Nov–Dec 1932, Major Meredith, 2 Lewis guns, 10,000 rounds, ~20,000 emus, jammed gun, truck, withdrawal after a week. Tanks quote via Britannica.","Australia Went to War With Emus… and Lost","In 1932, Australia sent soldiers and machine guns to fight 20,000 emus. The emus won. 🐦\nThe most embarrassing war in history, in one minute. True story.\n"+FOLLOW+"\n#TrueStory #History #EmuWar #Australia #ToonLogic","Great Emu War, emu war, 1932, Australia, true story, weird history, history facts, emus, animated story, cartoon, Toon Logic","projects/week01/5-fri-emu-war"],
+ ["fable","The Emperor's New Clothes, Remixed","A king once paid a fortune for clothes nobody could see.","The kid who shouted gets hired as head of marketing.","Ready. Already rendered.","Public-domain fable, nothing to check.","The Emperor's New Clothes: What Happened Next","You know how this story ends. You don't know what the king did the next morning. 👑\nThe smartest move in fairy-tale history, and why people still pay a fortune for nothing.\n"+FOLLOW+"\n#Fable #Cartoon #Funny #Marketing #ToonLogic","emperor's new clothes, fairy tale remix, fable, king, invisible clothes, marketing, funny cartoon, animated short, story time, Toon Logic","projects/week01/6-sat-new-clothes"],
+ ["orig","The First Excuse","The first excuse in history was about a dinosaur.","The dinosaur was real. It was standing behind him, eating his lunch.","Ready. Already rendered.","Original fable, nothing to check.","The First Excuse in History Was About a Dinosaur","A caveman came home with no food, and invented the first excuse. 🦕\nIt worked a little too well. Watch to the end. 👀\nWhich story should we make next? Tell us in the comments! 👇\n#Cartoon #Funny #Dinosaur #Caveman #ToonLogic","caveman, dinosaur, first excuse, funny cartoon, animated short, storytelling, comedy, fable, prehistoric, Toon Logic","projects/week01/7-sun-first-excuse"],
+ ["true","The Fake Town That Became Real","Mapmakers invented a town that didn't exist. Then people built it.","The map wasn't wrong. The town was just late.","Existing: town_top, shop_counter, road. New: road map prop.","To check: Agloe, New York, invented by a map company in the 1930s as a copyright trap; a general store later took the name; the map-company dispute.","The Fake Town That Became Real","Mapmakers put a town on the map that didn't exist. Then someone built it. 🗺️\nThe strangest copyright trap in history. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #History #Maps #DidYouKnow #ToonLogic","Agloe, paper town, fake town, copyright trap, maps, true story, weird history, New York, animated story, cartoon, Toon Logic"],
+ ["loop","The Kids Who Were Sent by Mail","In 1914, a little girl was mailed to her grandmother. With stamps.","The Post Office banned it, after it had already worked.","Existing: kid, desert rails (train), office. New: mail sack, postal worker look.","To check: US Parcel Post began 1913; the May Pierstorff story (1914, stamps on her coat); children by mail banned around 1920.","The Girl Who Was Mailed to Her Grandma","In 1914, a little girl traveled across Idaho by mail. With postage stamps on her coat. 📮\nThe weirdest loophole the Post Office ever had to close. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #Loophole #History #DidYouKnow #ToonLogic","mailed child, parcel post, May Pierstorff, US Post Office, loophole, true story, weird history, 1914, animated story, cartoon, Toon Logic"],
+ ["alien","The Free Moon (Alien Shop #2)","In the alien shop, the Moon is free.","The ocean went home. Most of it. The fish still works at his office.","Built: flood water, office fish. Existing: planet shop, boss, moon prop, street, kitchen, office.","Original fable, nothing to check.","The Moon Is Free. Here's Why Nobody Takes It.","In one strange little shop, the Moon is free. There's even a sign: take one. Nobody ever does. 🌙🌊\nOne man found out why, the wet way.\n"+FOLLOW+"\n#Cartoon #Animation #Funny #Moon #ToonLogic","the moon, free moon, tides, ocean, funny cartoon, animated short, comedy, story time, fable, Toon Logic","projects/week01/3-wed-free-moon"],
+ ["why","Why Santa Wears Red","Everyone says Coca-Cola made Santa red. Santa disagrees.","Santa was red long before Coke. Coke just made him famous.","New: Santa character, snowy night street. Existing: boss (ad executive), office.","To check: red-suited Santa illustrations before 1931; Haddon Sundblom's Coca-Cola ads from 1931.","Did Coca-Cola Really Make Santa Red?","Everyone says Coca-Cola made Santa red. The real story is older. 🎅\nThe myth almost everyone believes, explained in 60 seconds.\n"+FOLLOW+"\n#Christmas #Santa #DidYouKnow #History #ToonLogic","why is Santa red, Coca-Cola Santa myth, Santa Claus history, Christmas facts, did you know, animated explainer, cartoon, Toon Logic","","Christmas season"],
+ ["true","The Dancing Plague of 1518","In 1518, a woman started dancing in the street. She couldn't stop. Then dozens joined her.","The town's cure? More dancing. They hired a band.","New: medieval town street set. Existing: worker, cook, king (official), kid.","To check: Strasbourg, summer 1518; officials hired musicians and a stage. Death counts are disputed, so give no numbers.","The Town That Couldn't Stop Dancing","In 1518, people in Strasbourg started dancing and couldn't stop. The town's solution made it worse. 💃\nOne of history's strangest mysteries. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #History #Mystery #WeirdHistory #ToonLogic","dancing plague, 1518, Strasbourg, dancing mania, weird history, history mystery, true story, animated story, cartoon, Toon Logic"],
+ ["fable","The Boy Who Cried Wolf, Remixed","A boy cried wolf three times. The third time, the wolf was real. You know that part.","He grew up and started a news channel. It says \"BREAKING: WOLF\" every hour. Everyone watches.","New: wolf, sheep. Existing: field, kid, street.","Public-domain fable, nothing to check.","The Boy Who Cried Wolf: What Happened Next","Everyone knows how the boy who cried wolf ended. Nobody knows what he did next. 🐺\nThe fable, updated for 2026.\n"+FOLLOW+"\n#Fable #Cartoon #Funny #Satire #ToonLogic","boy who cried wolf, fable remix, Aesop, funny cartoon, news, satire, animated short, story time, Toon Logic"],
+ ["orig","Santa's Worst Elf","Every year, one elf makes every toy wrong. Santa has never fired him.","Every \"wrong\" toy he makes becomes next year's best-seller.","New: elf, toy workshop set, Santa. ","Original fable, nothing to check.","Santa's Worst Elf (He Still Has a Job)","Every year, one elf gets every toy wrong. Santa never fires him. Here's why. 🧝\nWhich toy would you want him to make? Tell us below! 👇\n"+FOLLOW+"\n#Christmas #Cartoon #Funny #Elf #ToonLogic","Santa's elf, worst elf, Christmas cartoon, North Pole, funny animation, Christmas story, animated short, Toon Logic","","Christmas season"],
+ ["true","The Year Christmas Was Banned","For years, Christmas was illegal in England. And in Boston.","Boston kept its ban longer than England did.","Existing: castle hall, street, cop. New: Puritan hats, snowy street.","To check: Parliament's restrictions on Christmas in the 1640s–1650s; Massachusetts Bay Colony ban 1659–1681.","When Christmas Was Illegal","Christmas was once banned in England, and in Boston for even longer. 🎄🚫\nThe holiday that almost didn't make it. True story, dramatised.\n"+FOLLOW+"\n#Christmas #History #TrueStory #DidYouKnow #ToonLogic","Christmas banned, Puritans, Oliver Cromwell, Boston, Christmas history, true story, weird history, animated story, cartoon, Toon Logic","","Christmas week"],
+ ["loop","The Peppercorn Rent","Some buildings in Britain are rented for one peppercorn a year.","It's legal, because a contract needs a payment, not a fair price.","Existing: office, boss, worker. New: peppercorn and tiny tray prop.","To check: peppercorn rent as nominal consideration in English contract law, and one or two real examples.","Rent: One Peppercorn a Year","In Britain, some places are rented for a single peppercorn a year. And it's completely legal. 🧂\nThe tiniest payment in law, explained.\n"+FOLLOW+"\n#Loophole #UK #Law #DidYouKnow #ToonLogic","peppercorn rent, contract law, nominal consideration, UK law, weird laws, loophole, did you know, animated explainer, cartoon, Toon Logic","","Christmas week"],
+ ["alien","The Extra Hour (Alien Shop #3)","In the alien shop, you can buy an extra hour. Just one per customer.","Every hour sold comes out of someone's Monday morning. That's why Mondays feel so long.","Existing: planet shop, alien, boss, kitchen, office. New: clock-in-a-jar prop.","Original fable, nothing to check.","Buy an Extra Hour? There's a Catch.","In the alien shop, you can buy one extra hour. A dad bought it for Christmas Eve. ⏰\nThere's always a catch.\n"+FOLLOW+"\n#AlienShop #Cartoon #Funny #Christmas #ToonLogic","extra hour, time for sale, alien shop, Christmas Eve, funny cartoon, animated short, comedy, story time, Toon Logic","","Christmas week"],
+ ["why","Why We Hang Stockings","Every Christmas Eve, millions of people hang socks by the fireplace. On purpose.","The story goes it started with three bags of gold and one very wet sock.","New: living room with fireplace set, Saint Nicholas look. Existing: kid, king.","Folklore: the Saint Nicholas gold legend. Say \"the story goes\".","Why Do We Hang Christmas Stockings?","Every Christmas Eve, millions of us hang socks by the fireplace. Here's where it started. 🧦\nMerry Christmas from Toon Logic!\n"+FOLLOW+"\n#Christmas #ChristmasEve #DidYouKnow #Traditions #ToonLogic","Christmas stockings, why we hang stockings, Saint Nicholas, Christmas traditions, Christmas Eve, did you know, animated explainer, Toon Logic","","Christmas Eve"],
+ ["true","The Christmas Truce of 1914","On Christmas 1914, soldiers on both sides of a war climbed out of the trenches. To sing.","For one day, in parts of the front, the war simply stopped.","New: winter trench set, soldier variants for both sides.","To check: truces along parts of the Western Front; carols and gifts; football is reported in some accounts, so say \"some soldiers said\". Keep the tone gentle.","The Day a War Stopped for Christmas","On Christmas 1914, soldiers on both sides of the trenches put down their weapons, and sang. 🎄\nOne of the most remarkable days in history. True story.\n"+FOLLOW+"\n#Christmas #History #TrueStory #ChristmasTruce #ToonLogic","Christmas truce, 1914, World War One, trenches, Christmas history, true story, history facts, animated story, cartoon, Toon Logic","","Christmas Day"],
+ ["fable","The Gingerbread Man, Remixed","The Gingerbread Man ran from everyone. Then he met the fox.","This time he didn't run. He hired the fox as security.","New: gingerbread man, fox, bakery-style counter (shop_counter fits).","Public-domain folk tale, nothing to check.","The Gingerbread Man: The Version Where He Wins","You know the Gingerbread Man gets eaten. In this version, he gets smart. 🍪🦊\nA classic, with a twist.\n"+FOLLOW+"\n#Fable #Cartoon #Funny #Christmas #ToonLogic","gingerbread man, fairy tale remix, fox, Christmas cartoon, funny animation, animated short, story time, Toon Logic","","Boxing Day"],
+ ["orig","The Last Leftover","Every family has one leftover nobody eats. This is its story.","It's still in the fridge. It's been there since 2019.","Existing: kitchen. New: fridge interior close-up, talking dish look.","Original fable, nothing to check.","The Leftover Nobody Eats","Every family has one leftover that nobody touches. This is its story. 🍲\nWhat's the leftover in YOUR fridge? Tell us below! 👇\n"+FOLLOW+"\n#Cartoon #Funny #Leftovers #Relatable #ToonLogic","leftovers, Christmas leftovers, funny cartoon, relatable, fridge, animated short, comedy, story time, Toon Logic"],
+ ["true","The Cat Who Was Mayor","For about 20 years, a small town in Alaska had a mayor who was a cat.","No scandals. No broken promises. The most popular mayor in town history.","New: cat creature, snowy small-town main street.","To check: Stubbs, honorary mayor of Talkeetna, Alaska (about 1997–2017). He was honorary, not elected: say so.","The Cat Who Was Mayor for 20 Years","A small town in Alaska had a cat as its mayor for about 20 years. 🐱\nThe least controversial politician in history. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #Cats #Alaska #Wholesome #ToonLogic","Stubbs the cat, cat mayor, Talkeetna, Alaska, true story, wholesome, funny animals, animated story, cartoon, Toon Logic"],
+ ["loop","One Red Paperclip","A man traded one red paperclip, and ended up with a house.","Fourteen trades. No trick at all. He just kept asking.","Existing: street, office, kitchen, worker. New: paperclip prop, small-town Canada house.","To check: Kyle MacDonald, 2005–2006, 14 trades, a house in Kipling, Saskatchewan.","From One Red Paperclip to a House","One man started with a red paperclip. Fourteen trades later, he had a house. 📎🏠\nThe greatest trade-up in history. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #Canada #Motivation #LifeHack #ToonLogic","red paperclip, Kyle MacDonald, trade up, Kipling Saskatchewan, Canada, true story, motivation, animated story, cartoon, Toon Logic"],
+ ["alien","Last Year, Barely Used (Alien Shop #4)","In the alien shop, you can buy last year. Barely used.","Nobody buys it. But on January 1st, everybody tries to return theirs. No refunds.","Existing: planet shop, alien, crowd characters. New: \"2026\" box prop.","Original fable, nothing to check.","Who Wants to Buy Last Year?","In the alien shop, you can buy last year. Barely used. 📦\nThe perfect New Year's Eve shopping trip.\n"+FOLLOW+"\n#AlienShop #NewYear #Cartoon #Funny #ToonLogic","New Year's Eve, last year, alien shop, funny cartoon, New Year, animated short, comedy, story time, Toon Logic","","New Year's Eve eve"],
+ ["why","Why the Year Starts on January 1st","For centuries, the English New Year started in March.","January 1st won because of the Romans. England only switched in 1752.","Existing: castle hall, street, calendar prop. New: Roman look (toga) for Julius Caesar.","To check: Julius Caesar's calendar (45 BC); England used March 25 (Lady Day) as New Year until the Calendar Act took effect in 1752.","Why Does the New Year Start on January 1st?","For centuries, England celebrated New Year in March. So why January 1st? 🎆\nHappy New Year's Eve from Toon Logic!\n"+FOLLOW+"\n#NewYear #History #DidYouKnow #NewYearsEve #ToonLogic","why New Year January 1, New Year history, Julius Caesar calendar, Lady Day, New Year's Eve, did you know, animated explainer, Toon Logic","","New Year's Eve"],
+ ["true","The Year Britain Lost 11 Days","In 1752, Britain went to bed on September 2nd and woke up on September 14th.","People say there were riots. That part is a myth. The missing days were real.","Existing: street, town_top, calendar prop, king. New: 1750s costumes (optional).","To check: Calendar (New Style) Act 1750; September 1752; the \"give us our eleven days\" riots are largely a myth; the American colonies changed too.","The Year 11 Days Disappeared","In 1752, Britain skipped 11 days. Overnight. 📅\nHappy New Year from Toon Logic. Here's to keeping all your days this year! True story.\n"+FOLLOW+"\n#NewYear #History #TrueStory #Calendar #ToonLogic","1752 calendar change, eleven days, Gregorian calendar, British history, true story, New Year, weird history, animated story, cartoon, Toon Logic","","New Year's Day"],
+ ["fable","The Tortoise and the Hare, Remixed","The tortoise beat the hare. Everyone knows that. Nobody talks about the rematch.","The hare trained all year and won by a mile. Nobody told that story. Slow and steady sells more books.","New: tortoise, hare. Existing: field, desert road.","Public-domain fable, nothing to check.","The Tortoise and the Hare: The Rematch","Everyone knows the tortoise won. Nobody talks about the rematch. 🐢🐇\nPerfect for New Year's resolutions.\n"+FOLLOW+"\n#Fable #Cartoon #Funny #Motivation #ToonLogic","tortoise and the hare, fable remix, Aesop, rematch, New Year resolutions, funny cartoon, animated short, story time, Toon Logic"],
+ ["orig","The Resolution Return Desk","On January 3rd, a desk opens where you can return your New Year's resolutions.","The line is so long, the top resolution in it is \"be more patient\".","Existing: shop counter or office, crowd of characters. New: \"RETURNS\" sign (bigsign works).","Original fable, nothing to check.","Where New Year's Resolutions Go to Die","On January 3rd, a special desk opens: the Resolution Return Desk. 📋\nHow's your resolution going? Be honest. 👇\n"+FOLLOW+"\n#NewYear #Resolutions #Cartoon #Relatable #ToonLogic","New Year's resolutions, resolution fail, January, funny cartoon, relatable, animated short, comedy, story time, Toon Logic"],
+ ["true","The Man Who Lived in an Airport","A man lived in a Paris airport for 18 years.","When he was finally allowed to leave, he didn't want to.","New: airport terminal set. Existing: Paris street, cop, worker.","To check: Mehran Karimi Nasseri at Charles de Gaulle, about 1988–2006, and his later years. Mention the film it inspired only by name.","He Lived in an Airport for 18 Years","One man lived inside a Paris airport for 18 years. ✈️\nWhen he could finally leave, he didn't want to. True story, dramatised.\n"+FOLLOW+"\n#TrueStory #Travel #Paris #Airport #ToonLogic","man who lived in an airport, Mehran Karimi Nasseri, Charles de Gaulle, Paris, true story, travel, weird history, animated story, cartoon, Toon Logic"],
+ ["loop","The Man Who Won the Lottery 14 Times","One man won the lottery 14 times. And it was perfectly legal.","He bought every possible ticket. Then the lotteries changed the rules.","Existing: office, shop counter, boss, worker. New: stacks-of-tickets prop.","To check: Stefan Mandel; his combination-buying method; the 1992 Virginia jackpot; rule changes afterwards.","He Won the Lottery 14 Times (Legally)","One man won the lottery 14 times, and broke no rules doing it. 🎟️\nThe math loophole lotteries had to close. True story, dramatised.\n"+FOLLOW+"\n#Loophole #TrueStory #Lottery #Math #ToonLogic","Stefan Mandel, lottery loophole, won lottery 14 times, math, true story, Virginia lottery, loophole, animated story, cartoon, Toon Logic"],
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const state = { start: DEFAULT_START, progress: {}, filter: "all", selected: 0, db: null, canWrite: true, loaded: false };
+const pad = n => String(n).padStart(2, "0");
+const dayId = i => "day-" + pad(i + 1);
+
+function dateOf(i) {
+  const [y, m, d] = state.start.split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d + i));
+}
+const fmt = (d, opts) => new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: "UTC" }, opts)).format(d);
+
+function postTimes(d) {
+  // 11:30 PM in Sri Lanka (UTC+5:30, no daylight saving) = 18:00 UTC. While New York is on daylight time,
+  // move one hour earlier (17:00 UTC = 10:30 PM Sri Lanka) so it still lands at 1 PM US East.
+  const y = d.getUTCFullYear(), m = d.getUTCMonth(), dd = d.getUTCDate();
+  let t = Date.UTC(y, m, dd, 18, 0);
+  const nyHour = Number(new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", hour: "numeric", hour12: false }).format(t));
+  if (nyHour === 14) t = Date.UTC(y, m, dd, 17, 0);
+  const f = (tz, withDay) => new Intl.DateTimeFormat("en-US", Object.assign({ timeZone: tz, hour: "numeric", minute: "2-digit" }, withDay ? { weekday: "short" } : {})).format(t);
+  return { sl: f("Asia/Colombo"), et: f("America/New_York", true), pt: f("America/Los_Angeles", true), uk: f("Europe/London", true), to: f("America/Toronto", true) };
+}
+
+function stageOf(i) { const p = state.progress[dayId(i)]; return p && Number.isInteger(p.stage) ? p.stage : 0; }
+
+function renderFilters() {
+  const box = $("#filters"); box.textContent = "";
+  const opts = [["all", "All days"]].concat(Object.entries(TYPES).map(([k, v]) => [k, v.label]));
+  for (const [k, label] of opts) {
+    const b = el("button", "chip", label); b.type = "button"; b.id = "f-" + k;
+    b.setAttribute("aria-pressed", String(state.filter === k));
+    b.onclick = () => { state.filter = k; renderFilters(); renderCalendar(); };
+    box.appendChild(b);
+  }
+}
+
+function renderProgress() {
+  const counts = STAGES.map(() => 0);
+  PLAN.forEach((_, i) => counts[stageOf(i)]++);
+  const bar = $("#bar"); bar.textContent = "";
+  counts.forEach((n, s) => { if (!n) return; const sp = el("span"); sp.style.width = (n / PLAN.length * 100) + "%"; sp.style.background = `var(--s${s})`; bar.appendChild(sp); });
+  const lg = $("#legend"); lg.textContent = "";
+  counts.forEach((n, s) => { const it = el("span"); const dt = el("span", "dot"); dt.style.background = `var(--s${s})`; it.append(dt, document.createTextNode(STAGES[s] + " "), el("b", null, String(n))); lg.appendChild(it); });
+  bar.setAttribute("aria-label", counts.map((n, s) => `${STAGES[s]} ${n}`).join(", "));
+  const first = dateOf(0), last = dateOf(PLAN.length - 1);
+  $("#range").textContent = `${fmt(first, { month: "short", day: "numeric", year: "numeric" })} → ${fmt(last, { month: "short", day: "numeric", year: "numeric" })}`;
+  const t = postTimes(first);
+  $("#post-rule").textContent = `${t.sl} Sri Lanka`;
+  $("#post-sub").textContent = `${t.et.replace(/^\w+ /, "")} US East · ${t.pt.replace(/^\w+ /, "")} US West · ${t.uk.replace(/^\w+ /, "")} UK`;
+}
+
+function renderCalendar() {
+  const box = $("#weeks"); box.textContent = "";
+  const lead = (dateOf(0).getUTCDay() + 6) % 7;            // Monday = 0
+  const slots = [];
+  for (let k = 0; k < lead; k++) slots.push(null);
+  PLAN.forEach((_, i) => slots.push(i));
+  for (let w = 0; w * 7 < slots.length; w++) {
+    const wk = el("div", "week");
+    const days = slots.slice(w * 7, w * 7 + 7).filter(x => x !== null);
+    wk.appendChild(el("div", "week-h", `Week ${w + 1} · ${fmt(dateOf(days[0]), { month: "short", day: "numeric" })} – ${fmt(dateOf(days[days.length - 1]), { month: "short", day: "numeric" })}`));
+    const g = el("div", "grid");
+    slots.slice(w * 7, w * 7 + 7).forEach(i => {
+      if (i === null) { g.appendChild(el("div", "cell blank")); return; }
+      const p = PLAN[i], t = TYPES[p[0]], d = dateOf(i), s = stageOf(i);
+      const c = el("button", "cell"); c.type = "button"; c.id = "cell-" + (i + 1);
+      c.style.setProperty("--tc", `var(${t.c})`);
+      if (state.filter !== "all" && state.filter !== p[0]) c.classList.add("dim");
+      if (i === state.selected) c.setAttribute("aria-current", "true");
+      const top = el("div", "c-date"); top.append(el("b", null, fmt(d, { day: "numeric" })), el("span", null, `${fmt(d, { weekday: "short" })} · Day ${i + 1}`));
+      c.append(top, el("div", "type", t.label));
+      if (p[10]) c.appendChild(el("div", "holiday", p[10]));
+      c.appendChild(el("div", "c-title", p[1]));
+      const pill = el("span", "pill" + (s >= 3 ? " solid" : ""), state.loaded ? STAGES[s] : "…"); pill.style.setProperty("--sc", `var(--s${s})`);
+      c.appendChild(pill);
+      c.onclick = () => { state.selected = i; renderCalendar(); renderPanel(); if (window.innerWidth <= 1020) $("#panel").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+      g.appendChild(c);
+    });
+    wk.appendChild(g); box.appendChild(wk);
+  }
+}
+
+function copyBlock(label, text, id) {
+  const sec = el("div", "sec");
+  const row = el("div", "copyrow"); row.appendChild(el("span", "k", label));
+  const btn = el("button", "copybtn", "Copy"); btn.type = "button"; btn.id = id;
+  const box = el("div", "copybox", text);
+  btn.onclick = async () => {
+    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    catch (_) { const r = document.createRange(); r.selectNodeContents(box); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selected: press Ctrl+C"; }
+    setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+  };
+  row.appendChild(btn); sec.append(row, box);
+  return sec;
+}
+
+const writeChains = {};
+function saveDay(i, patch) {
+  if (!state.db) return;
+  const id = dayId(i);
+  const next = Object.assign({ stage: stageOf(i), note: (state.progress[id] && state.progress[id].note) || "" }, patch);
+  state.progress[id] = next;                               // optimistic; the snapshot confirms
+  renderProgress(); renderCalendar();
+  const run = () => state.db.collection("progress").doc(id).set(next).catch(e => {
+    if (e && e.code === "invalid_argument") { state.canWrite = false; $("#sync").textContent = "You can view progress but not change it."; renderPanel(); }
+    else $("#sync").textContent = "Couldn't save just now. Try again in a moment.";
+  });
+  writeChains[id] = (writeChains[id] || Promise.resolve()).then(run, run);
+}
+
+function renderPanel() {
+  const i = state.selected, p = PLAN[i], t = TYPES[p[0]], d = dateOf(i), s = stageOf(i), times = postTimes(d);
+  const P = $("#panel"); P.textContent = "";
+  const head = el("div", "p-head");
+  const meta = el("div", "p-meta", `Day ${i + 1} · ${fmt(d, { weekday: "long", month: "long", day: "numeric", year: "numeric" })}`);
+  const ty = el("div", "type", t.label + (p[10] ? " · " + p[10] : "")); ty.style.setProperty("--tc", `var(${t.c})`);
+  head.append(meta, ty, el("h2", null, p[1])); P.appendChild(head);
+
+  const hook = el("div", "sec"); hook.append(el("span", "k", "Hook"), el("div", "hook", p[2])); P.appendChild(hook);
+  const tw = el("div", "sec"); tw.append(el("span", "k", "Twist"), el("div", "kv", p[3])); P.appendChild(tw);
+
+  const tsec = el("div", "sec"); tsec.appendChild(el("span", "k", "Schedule in Meta Business Suite"));
+  const dl = el("dl", "times");
+  [["Sri Lanka", fmt(d, { weekday: "short", month: "short", day: "numeric" }) + ", " + times.sl, true], ["US East / Toronto", times.et], ["US West", times.pt], ["UK", times.uk]].forEach(([k, v, main]) => { dl.append(el("dt", null, k), el("dd", main ? "hl" : null, v)); });
+  tsec.appendChild(dl); P.appendChild(tsec);
+
+  const st = el("div", "sec"); st.appendChild(el("span", "k", "Status"));
+  const sb = el("div", "stages");
+  STAGES.forEach((name, k) => {
+    const b = el("button", "stage", name); b.type = "button"; b.id = `stage-${i + 1}-${k}`;
+    b.style.setProperty("--sc", `var(--s${k})`);
+    b.setAttribute("aria-pressed", String(state.loaded && k === s));
+    b.disabled = !state.db || !state.canWrite;
+    b.onclick = () => { saveDay(i, { stage: k }); renderPanel(); };
+    sb.appendChild(b);
+  });
+  st.appendChild(sb);
+  if (!state.db) st.appendChild(el("div", "status-msg", state.loaded ? "Progress can't be saved in this view." : "Connecting to saved progress…"));
+  P.appendChild(st);
+
+  const prod = el("div", "sec"); prod.appendChild(el("span", "k", "Production"));
+  const art = el("div", "kv"); art.append(el("span", "lbl", "Art: "), document.createTextNode(p[4]));
+  const fc = el("div", "kv"); fc.append(el("span", "lbl", "Facts: "), document.createTextNode(p[5]));
+  prod.append(art, fc);
+  if (p[9]) { const f = el("div", "kv"); f.append(el("span", "lbl", "Folder: "), el("code", null, p[9])); prod.appendChild(f); }
+  P.appendChild(prod);
+
+  P.append(copyBlock("Title", p[6], `copy-title-${i + 1}`), copyBlock("Description", p[7], `copy-desc-${i + 1}`), copyBlock("Tags", p[8], `copy-tags-${i + 1}`));
+
+  const ns = el("div", "sec"); ns.appendChild(el("label", "k", "Notes")); ns.lastChild.htmlFor = `note-${i + 1}`;
+  const ta = el("textarea"); ta.id = `note-${i + 1}`; ta.placeholder = state.db ? "Changes, ideas, view counts…" : "Notes are saved once progress is connected.";
+  ta.value = (state.progress[dayId(i)] && state.progress[dayId(i)].note) || "";
+  ta.disabled = !state.db || !state.canWrite;
+  ta.addEventListener("change", () => { const v = ta.value.slice(0, 4000); if (v !== ((state.progress[dayId(i)] || {}).note || "")) saveDay(i, { note: v }); });
+  ns.appendChild(ta); P.appendChild(ns);
+}
+
+function renderAll() { renderProgress(); renderCalendar(); renderPanel(); }
+
+// start date input
+const startInput = $("#start");
+startInput.value = state.start;
+startInput.addEventListener("change", () => {
+  const v = startInput.value;
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return;
+  state.start = v; renderAll();
+  if (state.db && state.canWrite) state.db.doc("settings/schedule").set({ start: v }).catch(() => { $("#sync").textContent = "Couldn't save the start date just now."; });
+});
+
+renderFilters(); renderAll();
+
+(async () => {
+  const db = window.claude && typeof window.claude.use === "function" ? await window.claude.use("db").catch(() => null) : null;
+  if (!db) { state.loaded = true; $("#sync").textContent = "Saved progress isn't available in this view. The plan below is complete; statuses can't be changed here."; renderAll(); return; }
+  state.db = db;
+  let gotProgress = false;
+  const timer = setTimeout(() => { if (!gotProgress) $("#sync").textContent = "Saved progress can't be reached yet. It will appear when the connection returns."; }, 10000);
+  db.collection("progress").onSnapshot(snap => {
+    const next = {};
+    snap.docs.forEach(doc => { const v = doc.data(); if (v) next[doc.id] = { stage: Math.max(0, Math.min(5, Number(v.stage) || 0)), note: typeof v.note === "string" ? v.note : "" }; });
+    state.progress = next; state.loaded = true;
+    if (!snap.metadata.fromCache) { gotProgress = true; clearTimeout(timer); $("#sync").textContent = "Progress is saved and shared across your devices. Click a day, then set its status."; }
+    const active = document.activeElement;
+    if (active && active.tagName === "TEXTAREA") { renderProgress(); renderCalendar(); } else renderAll();
+  }, e => { clearTimeout(timer); state.loaded = true; $("#sync").textContent = e && e.code === "revoked" ? "Progress is no longer available in this view." : "Saved progress couldn't load. Reopen the page to try again."; renderAll(); });
+  db.doc("settings/schedule").onSnapshot(doc => {
+    const v = doc.exists && doc.data();
+    if (v && typeof v.start === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v.start) && v.start !== state.start) { state.start = v.start; startInput.value = v.start; renderAll(); }
+  }, () => {});
+})();
+</script>
