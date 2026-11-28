@@ -164,3 +164,26 @@ def cross_section(cv, x, y, w, h, layers=(('#6ab04a', 0.1), ('#8a5a3a', 0.35), (
 def calendar_page(cv, x, y, month, day, s=1.0):
     from .setkit import calendar
     calendar(cv, x - 110 * s, y - 140 * s, 220 * s, 280 * s, month, day)
+
+
+def pudding_cup(cv, x, y, s=1.0):
+    """Single chocolate pudding cup with a blue foil lid and a barcode label (held in a hand at (x, y))."""
+    cup = path_poly([(x - 48 * s, y - 80 * s), (x + 48 * s, y - 80 * s), (x + 38 * s, y), (x - 38 * s, y)])
+    cv.drawPath(cup, fill('#f4ece0')); cv.drawPath(cup, ink(4 * s))
+    cv.drawRect(skia.Rect.MakeLTRB(x - 40 * s, y - 62 * s, x + 40 * s, y - 34 * s), fill('#6a3a26'))
+    cv.drawPath(rrect(x - 54 * s, y - 92 * s, 108 * s, 14 * s, 4 * s), fill('#3f8ac8')); cv.drawPath(rrect(x - 54 * s, y - 92 * s, 108 * s, 14 * s, 4 * s), ink(3.5 * s))
+    cv.drawRect(skia.Rect.MakeLTRB(x - 20 * s, y - 28 * s, x + 20 * s, y - 8 * s), fill('#ffffff'))
+    for k in range(9):
+        cv.drawLine(x - 17 * s + k * 4.2 * s, y - 26 * s, x - 17 * s + k * 4.2 * s, y - 11 * s, stroke('#2a2232', (1.2 + (k % 3)) * s))
+
+
+def plane_ticket(cv, x, y, s=1.0, txt='FREE FLIGHT'):
+    """Paper plane ticket with a tear-off stub and a little plane icon."""
+    body = rrect(x - 120 * s, y - 70 * s, 240 * s, 120 * s, 10 * s)
+    cv.drawPath(body, fill('#f4f1ea')); cv.drawPath(body, ink(4 * s))
+    cv.drawRect(skia.Rect.MakeLTRB(x - 120 * s, y - 70 * s, x + 120 * s, y - 40 * s), fill('#2a4f8a'))
+    for k in range(6):
+        cv.drawCircle(x + 60 * s, y - 34 * s + k * 14 * s, 3 * s, fill('#2a2232'))
+    pl = path_poly([(x + 76 * s, y + 6 * s), (x + 110 * s, y - 2 * s), (x + 76 * s, y - 10 * s), (x + 84 * s, y - 2 * s)])
+    cv.drawPath(pl, fill('#2a4f8a'))
+    draw_text(cv, txt, x - 30 * s, y + 4 * s, 22 * s, '#2a2232', align='center')

@@ -65,3 +65,37 @@ Camera roll per key: `"roll": 2.0` (degrees; costs ~0.2 s per frame, use sparing
 ### Captions-only Shorts
 
 No voice-over: `python t2d.py silent PROJECT --script script.txt --duration 15` writes a silent `voice.wav`, reading-pace timings (~2.3 words/s, 0.35 s after sentences) and `words.json`. `join` skips loudness normalisation when the track peaks below -70 dBFS; `check` prints "silent track, loudness not applicable".
+
+## Added for Toon Logic (preview sheets: `library_new_cast.jpg`, `library_new_sets.jpg`)
+
+Re-render the sheets with `python tools/preview_sheets.py OUT --cast --sets paris:day,supermarket:interior,...`.
+
+### New sets
+| set | what | actors stand at | notes |
+|---|---|---|---|
+| `paris` | cobbled street to the Eiffel Tower: cream stone facades, zinc mansard roofs, iron balconies, striped awnings, plane trees, lamps, cafe tables | y 1550-1800, z 1.0 | night: lit windows and tower sparkles |
+| `supermarket` | aisle in deep perspective: product shelves (pudding cups on the right), freezer doors, fluorescent strips, AISLE 5 DESSERTS sign, blurred pudding display with a 25¢ tag near the lens | y 1500-1750, z 1.0 | |
+
+### Set options (`"set_args"` on a scene)
+* `{"flood": Y}` on any set: standing water with a foam line at y = Y (set pixels), drawn in front of the actors' legs
+  (street ~1560, kitchen ~1480, office ~1500).
+* `prehistoric` `{"camp": true}`: a full-size campfire in the acting area at about (520, 1700). Keep actors beside it.
+
+### New characters (`"type"`)
+`soldier` (khaki tunic, Australian slouch hat), `emperor` (navy coat, gold buttons, bicorne with cockade).
+New hats for any character: `bicorne`, `slouch`. Per-actor overrides now also accept `pants`, `shoes`, `parts`
+(list, `[]` removes costume details), `prop` (`null` for empty hands), `robe`, `beard`, `moustache`, `glasses`, `scarf`.
+
+### New non-human cast (`toon2d/creatures.py`)
+| type | notes |
+|---|---|
+| `emu` | ~440 tall at scale 1; `pose: run` animates the legs, `expr: shocked` opens the beak |
+| `horse` | chestnut, saddle; a rider in `pose: sit` goes at y = horse y - 250 x scale, drawn after the horse; `pose: walk` |
+| `fish` | stands on its tail with a collar and tie (`tie: false`); `expr` happy, smug, shocked |
+| `truck` | 1930s flatbed; `torso` = paint colour, `gun: true` mounts a machine gun, `pose: drive` bounces it |
+| `wagon` | covered freight wagon; put horses in front of it; `pose: walk` turns the wheels |
+| `dino` | unchanged |
+
+### New hold props
+`pudding` (cup with a barcode), `ticket` or `ticket:TEXT` (plane ticket), `bigsign:TEXT` (a sign readable on a phone).
+Held text now stays readable when a character faces left.

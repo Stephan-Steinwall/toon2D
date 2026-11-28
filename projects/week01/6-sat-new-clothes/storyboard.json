@@ -1,0 +1,635 @@
+{
+ "title": "The Emperor's New Clothes, Remixed",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "castle_hall",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "adviser",
+     "type": "scientist",
+     "x": 700,
+     "y": 1480,
+     "scale": 0.9,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "prop": null
+    },
+    {
+     "id": "king",
+     "type": "king",
+     "x": 500,
+     "y": 1620,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.0,
+     "pose": "hips",
+     "expr": "neutral"
+    },
+    {
+     "id": "tailor1",
+     "type": "boss",
+     "x": 170,
+     "y": 1680,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "sly",
+     "torso": "#6a3a8a",
+     "pants": "#3a2a4a",
+     "prop": null
+    },
+    {
+     "id": "tailor2",
+     "type": "boss",
+     "x": 830,
+     "y": 1680,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "sly",
+     "torso": "#2f7a7a",
+     "pants": "#22444a",
+     "hair": "tuft_brown",
+     "moustache": false,
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": "king:face"
+    },
+    {
+     "w": 11,
+     "frame": [
+      520,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 19,
+     "frame": "tailor1"
+    },
+    {
+     "w": 27,
+     "frame": "king:face"
+    },
+    {
+     "w": 33,
+     "frame": "king"
+    },
+    {
+     "w": 42,
+     "frame": "adviser"
+    },
+    {
+     "w": 48,
+     "frame": "adviser:face"
+    },
+    {
+     "w": 51,
+     "frame": "king:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 11,
+     "who": "tailor1",
+     "pose": "hold"
+    },
+    {
+     "w": 11,
+     "who": "tailor2",
+     "pose": "hold"
+    },
+    {
+     "w": 19,
+     "who": "tailor1",
+     "pose": "point",
+     "talk": true
+    },
+    {
+     "w": 26,
+     "who": "tailor1",
+     "talk": false
+    },
+    {
+     "w": 27,
+     "who": "king",
+     "expr": "shocked"
+    },
+    {
+     "w": 33,
+     "who": "king",
+     "expr": "deadpan"
+    },
+    {
+     "w": 38,
+     "who": "king",
+     "pose": "arms_crossed",
+     "expr": "smug"
+    },
+    {
+     "w": 42,
+     "who": "adviser",
+     "expr": "shocked"
+    },
+    {
+     "w": 48,
+     "who": "adviser",
+     "pose": "cheer",
+     "expr": "happy",
+     "talk": true
+    },
+    {
+     "w": 51,
+     "who": "adviser",
+     "expr": "scared"
+    },
+    {
+     "w": 53,
+     "who": "adviser",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "parade",
+   "start_word": 53,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "cook",
+     "type": "cook",
+     "x": 380,
+     "y": 1570,
+     "scale": 0.95,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "prop": null
+    },
+    {
+     "id": "king",
+     "type": "king",
+     "x": 540,
+     "y": 1650,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.0,
+     "pose": "hips",
+     "expr": "smug",
+     "robe": false,
+     "parts": [],
+     "torso": "#f6f2ea",
+     "pants": "#f6f2ea",
+     "prop": "sceptre"
+    },
+    {
+     "id": "worker",
+     "type": "worker",
+     "x": 230,
+     "y": 1710,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "cashier",
+     "type": "cashier",
+     "x": 860,
+     "y": 1700,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "prop": null
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 690,
+     "y": 1790,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 53,
+     "frame": "king:full"
+    },
+    {
+     "w": 57,
+     "frame": "all"
+    },
+    {
+     "w": 60,
+     "frame": [
+      540,
+      1380,
+      1300
+     ]
+    },
+    {
+     "w": 66,
+     "frame": "king:face"
+    },
+    {
+     "w": 72,
+     "frame": [
+      560,
+      1400,
+      1500
+     ]
+    },
+    {
+     "w": 75,
+     "frame": [
+      700,
+      1480,
+      1000
+     ]
+    },
+    {
+     "w": 79,
+     "frame": [
+      620,
+      1450,
+      1200
+     ]
+    },
+    {
+     "w": 83,
+     "frame": "king:face"
+    },
+    {
+     "w": 84,
+     "frame": "all"
+    },
+    {
+     "w": 92,
+     "frame": "king:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 57,
+     "who": "king",
+     "pose": "cheer"
+    },
+    {
+     "w": 60,
+     "who": "cashier",
+     "expr": "shocked"
+    },
+    {
+     "w": 66,
+     "who": "worker",
+     "expr": "scared"
+    },
+    {
+     "w": 72,
+     "who": "worker",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 72,
+     "who": "cashier",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 72,
+     "who": "cook",
+     "pose": "cheer",
+     "expr": "happy"
+    },
+    {
+     "w": 75,
+     "who": "kid",
+     "pose": "point",
+     "expr": "shocked",
+     "talk": true
+    },
+    {
+     "w": 83,
+     "who": "kid",
+     "talk": false
+    },
+    {
+     "w": 83,
+     "who": "king",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 83,
+     "who": "worker",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 83,
+     "who": "cashier",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 83,
+     "who": "cook",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 92,
+     "who": "king",
+     "pose": "think",
+     "expr": "sly"
+    }
+   ]
+  },
+  {
+   "id": "shop",
+   "start_word": 99,
+   "set": "shop_counter",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 800,
+     "y": 1770,
+     "scale": 1.1,
+     "z": 0.9,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug",
+     "shadow": true
+    },
+    {
+     "id": "tailor1",
+     "type": "boss",
+     "x": 220,
+     "y": 1780,
+     "scale": 1.0,
+     "z": 0.9,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy",
+     "shadow": true,
+     "torso": "#6a3a8a",
+     "pants": "#3a2a4a",
+     "prop": null
+    },
+    {
+     "id": "worker",
+     "type": "worker",
+     "x": 510,
+     "y": 1810,
+     "scale": 1.0,
+     "z": 0.9,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "keys": [
+    {
+     "w": 99,
+     "frame": [
+      520,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 107,
+     "frame": "tailor1"
+    },
+    {
+     "w": 110,
+     "frame": "king"
+    },
+    {
+     "w": 115,
+     "frame": "king"
+    },
+    {
+     "w": 120,
+     "frame": "all"
+    }
+   ],
+   "acts": [
+    {
+     "w": 107,
+     "who": "tailor1",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 115,
+     "who": "king",
+     "pose": "hold",
+     "hold": "sign:INVISIBLE CLOTHES"
+    },
+    {
+     "w": 117,
+     "who": "king",
+     "hold": "tag:DOUBLE PRICE"
+    },
+    {
+     "w": 120,
+     "who": "worker",
+     "pose": "cheer",
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "explain",
+   "start_word": 127,
+   "set": "shop_counter",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 800,
+     "y": 1770,
+     "scale": 1.1,
+     "z": 0.9,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug",
+     "shadow": true
+    },
+    {
+     "id": "customer",
+     "type": "worker",
+     "x": 320,
+     "y": 1780,
+     "scale": 1.2,
+     "z": 0.9,
+     "face": 0.1,
+     "dir": 1,
+     "pose": "hips",
+     "expr": "smug",
+     "parts": [],
+     "torso": "#f6f2ea",
+     "pants": "#f6f2ea",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 127,
+     "frame": "king:face"
+    },
+    {
+     "w": 136,
+     "frame": "customer:full"
+    },
+    {
+     "w": 141,
+     "frame": "customer:face"
+    },
+    {
+     "w": 154,
+     "frame": [
+      540,
+      1000,
+      820
+     ]
+    },
+    {
+     "w": 167,
+     "frame": "king:face"
+    },
+    {
+     "w": 173,
+     "frame": "two"
+    }
+   ],
+   "acts": [
+    {
+     "w": 141,
+     "who": "customer",
+     "pose": "cheer"
+    },
+    {
+     "w": 173,
+     "who": "king",
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 181,
+   "set": "castle_hall",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 230,
+     "y": 1620,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "hips",
+     "expr": "happy"
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 520,
+     "y": 1700,
+     "scale": 1.25,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 181,
+     "frame": [
+      560,
+      1330,
+      1100
+     ]
+    },
+    {
+     "w": 186,
+     "frame": [
+      560,
+      1300,
+      1250
+     ]
+    },
+    {
+     "w": 193,
+     "frame": [
+      640,
+      1300,
+      1300
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 186,
+     "who": "king",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 193,
+     "who": "kid",
+     "pose": "hold",
+     "hold": "bigsign:MARKETING",
+     "expr": "smug"
+    }
+   ]
+  }
+ ]
+}

@@ -13,6 +13,7 @@ import math
 import os
 
 from .text import text_width, CAP_SIZE, CAP_MAX_W
+from .creatures import REGISTRY as CREATURES
 
 FPS = 30
 MOVE = 19 / FPS            # move duration (s)
@@ -200,9 +201,10 @@ def faces_at(scene, words, t):
     out = []
     for c in scene['cast']:
         st = actor_state(c, scene.get('acts', []), words, t)
-        if st.get('type') == 'dino':                       # head of the small dinosaur
+        if st.get('type') in CREATURES:                    # animal / vehicle head from the creature registry
             s = st.get('scale', 1.0)
-            out.append((c['id'], st['x'] + st.get('dir', 1) * 110 * s, st['y'] - 245 * s, 85 * s, c.get('z', 0.97)))
+            dx, dy, r = CREATURES[st['type']][1]
+            out.append((c['id'], st['x'] + st.get('dir', 1) * dx * s, st['y'] + dy * s, r * s, c.get('z', 0.97)))
             continue
         s = st.get('scale', 1.0) * (0.86 if st.get('type') == 'kid' else 1.0)
         out.append((c['id'], st['x'], st['y'] - FACE_DY * s, FACE_R * s, c.get('z', 0.97)))
@@ -530,7 +532,7 @@ def validate(story, words):
             if not isinstance(c, dict):
                 err.append('%s: cast entries must be objects' % tag)
                 continue
-            if c.get('type') not in ARCHETYPES and c.get('type') != 'dino':
+            if c.get('type') not in ARCHETYPES and c.get('type') not in CREATURES:
                 err.append('%s: unknown type %r' % (tag, c.get('type')))
             if not (_fin(c.get('x', 0), -1e4, 1e4) and _fin(c.get('y', 0), -1e4, 1e4)):
                 err.append('%s: %s x/y must be numbers' % (tag, c.get('id')))

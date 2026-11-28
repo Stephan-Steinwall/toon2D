@@ -661,6 +661,8 @@ def _registry():
     reg.update(desert_rails=outdoor.desert_rails, street=outdoor.street, field=outdoor.field)
     from . import prehistoric
     reg.update(prehistoric=prehistoric.prehistoric)
+    from . import newsets
+    reg.update(paris=newsets.paris, supermarket=newsets.supermarket)
     try:
         from . import interiors
         reg.update(interiors.REGISTRY)
@@ -671,10 +673,15 @@ def _registry():
 
 def build_set(name, mood, cache_dir, **kw):
     reg = _registry()
+    kw = dict(kw)
+    flood = kw.pop('flood', None)                   # set_args {"flood": y}: standing water at y in set pixels
     spec, meta = reg[name](mood, **kw) if kw else reg[name](mood)
+    if flood:
+        from .newsets import flood_painter
+        spec = list(spec) + [('flood', 0.97, flood_painter(float(flood), mood), dict())]
     layers = []
     for lname, z, painter, opts in spec:
-        key = '%s|%s|%s|%s' % (name, mood, lname, sorted(kw.items()))
+        key = '%s|%s|%s|%s|%s' % (name, mood, lname, sorted(kw.items()), flood)
         img = cached(key, lambda: bake_plane(painter, mood, **opts), cache_dir)
         layers.append(Layer(lname, z, img))
     return layers, meta

@@ -18,6 +18,8 @@ from .scene import Layer, Shot, W, H
 from .sets import build_set
 from .character import make, draw_character
 from .light import MOODS, cast_shadow
+from .text import text_width
+from .creatures import REGISTRY as CREATURES
 from .text import draw_caption
 from . import director as dr
 from . import props as pr
@@ -43,6 +45,18 @@ def hold_fn(name):
     if name.startswith('sign:'):
         txt = name.split(':', 1)[1]
         return lambda cv, t, md: pr.sign_board(cv, 0, -40, txt, s=0.45, post=False)
+    if name == 'pudding':
+        return lambda cv, t, md: pr.pudding_cup(cv, 0, 30, s=0.9)
+    if name == 'ticket' or name.startswith('ticket:'):
+        txt = name.split(':', 1)[1] if ':' in name else 'FREE FLIGHT'
+        f = lambda cv, t, md: pr.plane_ticket(cv, 0, -10, s=0.8, txt=txt)
+        f.dx = 80.0
+        return f
+    if name.startswith('bigsign:'):                        # readable on a phone: for payoff signs
+        txt = name.split(':', 1)[1]
+        f = lambda cv, t, md: pr.sign_board(cv, 0, 45, txt, s=0.8, post=False)
+        f.dx = (max(260, text_width(txt, 70) + 80) / 2 - 34) * 0.8
+        return f
     if name.startswith('tag:'):
         txt = name.split(':', 1)[1]
         return lambda cv, t, md: pr.price_tag(cv, 0, -40, txt, s=0.5)
@@ -84,13 +98,13 @@ class Runtime:
 
         def fn(cv, t, mood):
             st = dr.actor_state(c, sc['acts'], words, t)
-            if st['type'] == 'dino':                        # small friendly dinosaur (not a round-head character)
-                from .prehistoric import draw_dino
+            if st['type'] in CREATURES:                     # animals and vehicles (not round-head characters)
+                draw, _head = CREATURES[st['type']]
                 s = st.get('scale', 1.0)
                 if st.get('shadow', True):
-                    cast_shadow(cv, st['x'], st['y'] + 4 * s, 130 * s, 28 * s, MOODS[mood], a=0.5)
-                draw_dino(cv, st['x'], st['y'], s, t + c.get('phase', 0.0), mood, dir=st.get('dir', 1), expr=st.get('expr', 'happy'),
-                          col=st.get('torso', '#5ab88a'))
+                    w = 240 if st['type'] in ('truck', 'wagon') else 130
+                    cast_shadow(cv, st['x'], st['y'] + 4 * s, w * s, 28 * s, MOODS[mood], a=0.5)
+                draw(cv, st['x'], st['y'], s, t + c.get('phase', 0.0), mood, dir=st.get('dir', 1), st=st)
                 return
             spec = make(st['type'], pose=st['pose'], expr=st['expr'], face=st.get('face', 0.3), dir=st.get('dir', 1))
             if st.get('talk'):
@@ -102,7 +116,8 @@ class Runtime:
                 spec['hold_fn'] = hf
                 if spec['pose'] == 'stand':
                     spec['pose'] = 'hold'
-            for k in ('skin', 'torso', 'accent', 'hat', 'hair'):
+            for k in ('skin', 'torso', 'accent', 'hat', 'hair', 'pants', 'shoes', 'parts', 'prop', 'robe',
+                      'beard', 'moustache', 'glasses', 'scarf'):
                 if k in st:
                     spec[k] = st[k]
             s = st.get('scale', 1.0)

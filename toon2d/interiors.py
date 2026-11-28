@@ -308,9 +308,28 @@ def castle_hall(mood):
             cv.drawPath(fl_, fill('#f8b040')); cv.drawPath(path_smooth([(tx_ - 8, 760), (tx_, 724), (tx_ + 8, 760)]), fill('#fff0a0'))
             E.append(dict(kind='lamp', pos=(tx_, 735), r=260, lit=True, ground=None))
 
+    def column(cv, x0, w):
+        """Near-camera stone column: rounded shading, block joints, base and capital (not a flat slab)."""
+        body = rrect(x0, -200, w, 2600, 20)
+        p = skia.Paint(AntiAlias=True)
+        p.setShader(lin_grad((x0, 0), (x0 + w, 0), ['#5e5a6c', '#a6a2b4', '#8a8698', '#4e4a5c'],
+                             [0.0, 0.38, 0.7, 1.0]))
+        cv.drawPath(body, p)
+        cv.save(); cv.clipPath(body, doAntiAlias=True)
+        for k, y in enumerate(range(-200, 2400, 150)):          # stone block joints, staggered
+            cv.drawLine(x0, y, x0 + w, y, stroke('#3e3a4c', 4, 0.55))
+            xs = x0 + w * (0.35 if k % 2 else 0.68)
+            cv.drawLine(xs, y, xs, y + 150, stroke('#3e3a4c', 3, 0.4))
+        cv.drawRect(skia.Rect.MakeXYWH(x0 + w * 0.3, -200, w * 0.1, 2600), fill('#ffffff', 0.12))   # highlight
+        cv.restore()
+        for (yy, hh) in ((1560, 70), (1630, 50)):                # plinth mouldings
+            cv.drawPath(rrect(x0 - 30, yy, w + 60, hh, 8), fill('#7a7688')); cv.drawPath(rrect(x0 - 30, yy, w + 60, hh, 8), ink(5))
+        cv.drawPath(rrect(x0 - 30, 120, w + 60, 60, 8), fill('#7a7688')); cv.drawPath(rrect(x0 - 30, 120, w + 60, 60, 8), ink(5))
+        cv.drawPath(body, ink(6))
+
     def near(cv):
-        cv.drawPath(rrect(-200, -200, 260, 2600, 20), fill('#8a8696')); cv.drawPath(rrect(-200, -200, 260, 2600, 20), ink(6))
-        cv.drawPath(rrect(1020, -200, 260, 2600, 20), fill('#8a8696')); cv.drawPath(rrect(1020, -200, 260, 2600, 20), ink(6))
+        column(cv, -200, 260)
+        column(cv, 1020, 260)
         # chandelier
         cv.drawLine(540, -500, 540, -60, stroke('#2a2232', 6))
         cv.drawPath(ellipse(540, -40, 240, 40), stroke('#3a3040', 14))

@@ -47,6 +47,10 @@ ARCHETYPES = {
                       parts=['collar', 'center_buttons', 'belt'], prop=None, width=1.0, skin='#9fe07a', skin_shade='#6ab05a'),
     'caveman':   dict(torso='#c8904a', accent='#6a3e22', pants='#c8904a', shoes='#e8c8a8', hat=None,
                       parts=['fur_tunic'], prop='club', hair='messy_black', width=1.1),
+    'soldier':   dict(torso='#8a7a4a', accent='#e6b43c', pants='#6a5a3a', shoes='#3a2a20', hat='slouch',
+                      parts=['collar', 'pockets2', 'center_buttons', 'belt'], prop=None, hair='tuft_brown', width=1.06),
+    'emperor':   dict(torso='#2a3a6a', accent='#e6b43c', pants='#f0ece0', shoes='#1e1a28', hat='bicorne',
+                      parts=['collar', 'double_buttons', 'belt'], prop=None, hair='tuft_brown', width=1.08),
     'kid':       dict(torso='#f2b632', accent='#d84a6a', pants='#3f78c8', shoes='#e84a4a', hat='propeller',
                       parts=['tee_star', 'shorts'], prop='balloon', hair='cowlick', width=0.92, kid=True, scarf='#d84a6a'),
 }
@@ -540,6 +544,35 @@ def _hat(x, sp, hx, hy, wob):
         for k in range(-2, 3):
             cv.drawLine(hx + k * 26, hy - 160, hx + k * 24, hy - 118, stroke(g('#d8d4dc'), 4))
         cv.drawPath(band, x.f('#f0eef0')); cv.drawPath(band, ink(6))
+    elif h == 'bicorne':
+        # Napoleon-style bicorne worn side-on: a wide black crescent with gold trim and a tricolour cockade
+        c = '#1e1a28'
+        cres = path_smooth([(hx - 150, hy - 70), (hx - 120, hy - 150), (hx - 40, hy - 196), (hx + 40, hy - 196), (hx + 120, hy - 150),
+                            (hx + 150, hy - 70), (hx + 60, hy - 96), (hx - 60, hy - 96)])
+        cv.drawPath(cres, x.f(c))
+        cv.save(); cv.clipPath(cres, doAntiAlias=True)
+        cv.drawPath(ellipse(hx - 40, hy - 160, 70, 22), fill(g('#ffffff'), 0.12))
+        cv.restore()
+        cv.drawPath(path_smooth([(hx - 146, hy - 74), (hx - 60, hy - 100), (hx + 60, hy - 100), (hx + 146, hy - 74)], close=False),
+                    stroke(g('#e6b43c'), 9))
+        cv.drawPath(cres, ink(6))
+        for rr, col in ((26, '#2a4fa8'), (17, '#f4f1ea'), (9, '#c8323a')):
+            cv.drawCircle(hx + 34, hy - 128, rr, x.f(col))
+        cv.drawCircle(hx + 34, hy - 128, 26, ink(3.5))
+    elif h == 'slouch':
+        # Australian slouch hat: khaki crown with a puggaree band, brim pinned up on one side
+        c = '#9a8656'
+        brim = path_smooth([(hx - 150, hy - 70), (hx - 110, hy - 92), (hx + 40, hy - 96), (hx + 120, hy - 120), (hx + 138, hy - 150),
+                            (hx + 150, hy - 96), (hx + 130, hy - 66), (hx, hy - 58)])
+        cv.drawPath(brim, x.f(shade(c, -0.1))); cv.drawPath(brim, ink(6))
+        crown = path_smooth([(hx - 86, hy - 84), (hx - 80, hy - 150), (hx - 30, hy - 176), (hx + 30, hy - 172), (hx + 78, hy - 150), (hx + 84, hy - 86)])
+        cv.drawPath(crown, x.f(c))
+        cv.save(); cv.clipPath(crown, doAntiAlias=True)
+        cv.drawPath(path_smooth([(hx - 10, hy - 176), (hx + 4, hy - 140), (hx - 6, hy - 100)], close=False), stroke(g(shade(c, -0.3)), 5))
+        cv.drawRect(skia.Rect.MakeLTRB(hx - 90, hy - 118, hx + 90, hy - 90), x.f('#6a5a3a'))
+        cv.restore()
+        cv.drawPath(crown, ink(6))
+        cv.drawCircle(hx + 116, hy - 118, 14, x.f('#e6b43c')); cv.drawCircle(hx + 116, hy - 118, 14, ink(3))
     elif h == 'helm':
         # open-face kettle hat: steel dome with a centre ridge and a wide flat brim, face fully visible
         c = '#b4bccc'
@@ -917,7 +950,11 @@ def draw_character(cv, spec, x, y, scale, t, mood_name='day'):
             prop = None
         hp, ha = draw_arm(*arms[1], prop=prop)
         if sp.get('hold_fn'):
-            cv.save(); cv.translate(*hp); sp['hold_fn'](cv, t, mood_name); cv.restore()
+            cv.save(); cv.translate(*hp)
+            cv.translate(-getattr(sp['hold_fn'], 'dx', 0.0), 0)   # hold wide props by the outer edge, body side behind
+            if sp.get('dir', 1) < 0:                       # keep held text readable when facing left
+                cv.scale(-1, 1)
+            sp['hold_fn'](cv, t, mood_name); cv.restore()
             _hand(ctx, 'mitt', hp, ha, cv)
     # head
     _draw_head(ctx, sp, 0, top - 75, P['head_tilt'], P)

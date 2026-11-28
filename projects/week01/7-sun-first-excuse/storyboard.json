@@ -1,0 +1,596 @@
+{
+ "title": "The First Excuse",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "prehistoric",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "caveman",
+     "type": "caveman",
+     "x": 780,
+     "y": 1700,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "sad"
+    },
+    {
+     "id": "woman",
+     "type": "caveman",
+     "x": 250,
+     "y": 1690,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hair": "bob_brown",
+     "torso": "#b87a9a",
+     "pants": "#b87a9a",
+     "prop": null
+    },
+    {
+     "id": "kid",
+     "type": "caveman",
+     "x": 430,
+     "y": 1750,
+     "scale": 0.8,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "sad",
+     "hair": "cowlick",
+     "torso": "#9ab05a",
+     "pants": "#9ab05a",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 9,
+     "frame": "wide"
+    },
+    {
+     "w": 14,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 19,
+     "frame": "all"
+    },
+    {
+     "w": 27,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 30,
+     "frame": "caveman"
+    },
+    {
+     "w": 36,
+     "frame": [
+      820,
+      1050,
+      1350
+     ]
+    },
+    {
+     "w": 43,
+     "frame": "woman:face"
+    },
+    {
+     "w": 45,
+     "frame": "all"
+    },
+    {
+     "w": 52,
+     "frame": "caveman:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 14,
+     "who": "caveman",
+     "pose": "shrug",
+     "expr": "sad"
+    },
+    {
+     "w": 19,
+     "who": "woman",
+     "pose": "hips",
+     "expr": "angry"
+    },
+    {
+     "w": 27,
+     "who": "caveman",
+     "pose": "stand",
+     "expr": "scared"
+    },
+    {
+     "w": 30,
+     "who": "caveman",
+     "pose": "point",
+     "expr": "scared",
+     "talk": true
+    },
+    {
+     "w": 36,
+     "who": "caveman",
+     "pose": "cheer",
+     "expr": "shocked"
+    },
+    {
+     "w": 42,
+     "who": "caveman",
+     "talk": false
+    },
+    {
+     "w": 43,
+     "who": "woman",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 43,
+     "who": "kid",
+     "expr": "shocked"
+    },
+    {
+     "w": 52,
+     "who": "woman",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 52,
+     "who": "kid",
+     "pose": "cheer",
+     "expr": "happy"
+    },
+    {
+     "w": 52,
+     "who": "caveman",
+     "pose": "stand",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "start_word": 60,
+   "set": "prehistoric",
+   "mood": "night",
+   "set_args": {
+    "camp": true
+   },
+   "cast": [
+    {
+     "id": "caveman",
+     "type": "caveman",
+     "x": 820,
+     "y": 1720,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "woman",
+     "type": "caveman",
+     "x": 240,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hair": "bob_brown",
+     "torso": "#b87a9a",
+     "pants": "#b87a9a",
+     "prop": null
+    },
+    {
+     "id": "kid",
+     "type": "caveman",
+     "x": 90,
+     "y": 1760,
+     "scale": 0.8,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy",
+     "hair": "cowlick",
+     "torso": "#9ab05a",
+     "pants": "#9ab05a",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 60,
+     "frame": [
+      520,
+      1350,
+      1900
+     ]
+    },
+    {
+     "w": 64,
+     "frame": "caveman"
+    },
+    {
+     "w": 69,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 77,
+     "frame": "woman"
+    },
+    {
+     "w": 82,
+     "frame": "woman:face"
+    },
+    {
+     "w": 89,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 95,
+     "frame": "all"
+    },
+    {
+     "w": 103,
+     "frame": [
+      520,
+      1480,
+      1250
+     ]
+    },
+    {
+     "w": 113,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 124,
+     "frame": "all"
+    }
+   ],
+   "acts": [
+    {
+     "w": 64,
+     "who": "caveman",
+     "pose": "shrug",
+     "expr": "sad"
+    },
+    {
+     "w": 69,
+     "who": "caveman",
+     "pose": "point",
+     "expr": "sly",
+     "talk": true
+    },
+    {
+     "w": 73,
+     "who": "caveman",
+     "pose": "cheer",
+     "expr": "shocked"
+    },
+    {
+     "w": 77,
+     "who": "caveman",
+     "talk": false,
+     "pose": "stand"
+    },
+    {
+     "w": 77,
+     "who": "woman",
+     "pose": "arms_crossed",
+     "expr": "deadpan"
+    },
+    {
+     "w": 82,
+     "who": "woman",
+     "talk": true,
+     "expr": "sly"
+    },
+    {
+     "w": 87,
+     "who": "woman",
+     "talk": false
+    },
+    {
+     "w": 89,
+     "who": "caveman",
+     "pose": "shrug",
+     "expr": "deadpan",
+     "talk": true
+    },
+    {
+     "w": 93,
+     "who": "caveman",
+     "talk": false
+    },
+    {
+     "w": 95,
+     "who": "woman",
+     "pose": "wave",
+     "expr": "happy"
+    },
+    {
+     "w": 103,
+     "who": "caveman",
+     "pose": "hips",
+     "expr": "smug"
+    },
+    {
+     "w": 113,
+     "who": "kid",
+     "pose": "cheer",
+     "expr": "laughing"
+    },
+    {
+     "w": 113,
+     "who": "woman",
+     "pose": "cheer",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "dream",
+   "start_word": 129,
+   "set": "prehistoric",
+   "mood": "dream",
+   "cast": [
+    {
+     "id": "dino1",
+     "type": "dino",
+     "x": 230,
+     "y": 1730,
+     "scale": 0.8,
+     "z": 1.0,
+     "dir": 1,
+     "expr": "happy",
+     "torso": "#e8885a"
+    },
+    {
+     "id": "dino2",
+     "type": "dino",
+     "x": 560,
+     "y": 1680,
+     "scale": 0.9,
+     "z": 1.0,
+     "dir": -1,
+     "expr": "shocked"
+    },
+    {
+     "id": "dino3",
+     "type": "dino",
+     "x": 860,
+     "y": 1740,
+     "scale": 0.8,
+     "z": 1.0,
+     "dir": -1,
+     "expr": "happy",
+     "torso": "#9a7ad8"
+    }
+   ],
+   "keys": [
+    {
+     "w": 129,
+     "frame": [
+      520,
+      1300,
+      1900
+     ]
+    },
+    {
+     "w": 137,
+     "frame": [
+      540,
+      1560,
+      1200
+     ]
+    },
+    {
+     "w": 139,
+     "frame": [
+      860,
+      1000,
+      1150
+     ]
+    },
+    {
+     "w": 144,
+     "frame": [
+      400,
+      1600,
+      1000
+     ]
+    }
+   ],
+   "acts": []
+  },
+  {
+   "id": "explain",
+   "start_word": 148,
+   "set": "prehistoric",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "set_args": {
+    "camp": true
+   },
+   "cast": [
+    {
+     "id": "caveman",
+     "type": "caveman",
+     "x": 820,
+     "y": 1720,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug"
+    },
+    {
+     "id": "woman",
+     "type": "caveman",
+     "x": 240,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy",
+     "hair": "bob_brown",
+     "torso": "#b87a9a",
+     "pants": "#b87a9a",
+     "prop": null
+    },
+    {
+     "id": "kid",
+     "type": "caveman",
+     "x": 90,
+     "y": 1760,
+     "scale": 0.8,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy",
+     "hair": "cowlick",
+     "torso": "#9ab05a",
+     "pants": "#9ab05a",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 148,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 157,
+     "frame": [
+      520,
+      1560,
+      950
+     ]
+    },
+    {
+     "w": 160,
+     "frame": "woman:face"
+    },
+    {
+     "w": 166,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 171,
+     "frame": "all"
+    },
+    {
+     "w": 181,
+     "frame": "kid:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 166,
+     "who": "caveman",
+     "expr": "happy"
+    },
+    {
+     "w": 181,
+     "who": "kid",
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 188,
+   "set": "prehistoric",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "caveman",
+     "type": "caveman",
+     "x": 470,
+     "y": 1730,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug"
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "x": 760,
+     "y": 1660,
+     "scale": 1.0,
+     "z": 1.0,
+     "dir": -1,
+     "expr": "happy"
+    }
+   ],
+   "keys": [
+    {
+     "w": 188,
+     "frame": "caveman:face"
+    },
+    {
+     "w": 191,
+     "frame": "two"
+    },
+    {
+     "w": 194,
+     "frame": "dino"
+    },
+    {
+     "w": 203,
+     "frame": "two"
+    }
+   ],
+   "acts": [
+    {
+     "w": 191,
+     "who": "caveman",
+     "pose": "stand",
+     "expr": "shocked",
+     "dir": 1,
+     "face": 0.4
+    },
+    {
+     "w": 197,
+     "who": "caveman",
+     "expr": "scared"
+    }
+   ]
+  }
+ ]
+}

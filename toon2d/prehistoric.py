@@ -178,7 +178,9 @@ def flyer(cv, x, y, s, col='#5a3a5a', flap=0.0):
 
 
 # ----------------------------------------------------------------------------- the set
-def prehistoric(mood):
+def prehistoric(mood, camp=False):
+    """camp=True adds a big campfire in the acting area (X 0, Z 3.1: about x 520, y 1700 in set pixels),
+    for scenes where the cast sits around the fire. Keep actors beside it, not behind it."""
     m = MOODS[mood]
     glow = mood in GLOW_MOODS
     night = mood == 'night'
@@ -296,6 +298,16 @@ def prehistoric(mood):
         campfire(cv, x, y, s)
         E.setdefault('near', []).append(dict(pos=(x, y - 0.4 * s), ground=y, s=s))
     objs.append((12.0, fire))
+
+    if camp:
+        def camp_fire(cv):
+            X, Z = 0.0, 3.1
+            x, y = G.proj(X, Z)
+            s = G.scale(Z)
+            cv.drawPath(ellipse(x, y + 0.02 * s, 0.75 * s, 0.2 * s), fill('#3a2a2a', 0.35))   # scorched ground
+            campfire(cv, x, y, s)
+            E.setdefault('ground', []).append(dict(pos=(x, y - 0.35 * s), ground=y, s=s * 0.45))  # glow sized for a close fire
+        objs.append((3.1, camp_fire))
 
     # hero plants and rocks close to the acting area
     for k, (X, Z, kind, sz) in enumerate(((-3.2, 6.5, 'fern', 3.6), (-6.0, 9.0, 'cycad', 2.4), (-2.4, 11.0, 'boulder', 1.4),
