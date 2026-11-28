@@ -1,0 +1,541 @@
+{
+ "title": "The 99-cent planet",
+ "fps": 30,
+ "end_pad": 0.7,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "planet_shop",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "alien",
+     "type": "alien",
+     "x": 640,
+     "y": 1290,
+     "scale": 1.0,
+     "z": 1.04,
+     "face": -0.2,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "neutral",
+     "shadow": false
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": -250,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 0.95,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "happy"
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      330,
+      1180,
+      800
+     ]
+    },
+    {
+     "w": 8,
+     "frame": [
+      400,
+      1150,
+      1100
+     ]
+    },
+    {
+     "w": 13,
+     "frame": [
+      660,
+      540,
+      900
+     ]
+    },
+    {
+     "w": 20,
+     "frame": [
+      415,
+      560,
+      900
+     ]
+    },
+    {
+     "w": 30,
+     "frame": "wide"
+    },
+    {
+     "w": 36,
+     "frame": "two"
+    },
+    {
+     "w": 44,
+     "frame": "alien:face"
+    },
+    {
+     "w": 51,
+     "frame": "two"
+    }
+   ],
+   "acts": [
+    {
+     "w": 30,
+     "who": "kid",
+     "x": 800,
+     "dur": 1.6
+    },
+    {
+     "w": 34,
+     "who": "kid",
+     "dir": -1,
+     "face": -0.4
+    },
+    {
+     "w": 38,
+     "who": "kid",
+     "pose": "point",
+     "expr": "happy"
+    },
+    {
+     "w": 44,
+     "who": "alien",
+     "expr": "sly"
+    },
+    {
+     "w": 51,
+     "who": "alien",
+     "pose": "point",
+     "expr": "smug",
+     "talk": true
+    },
+    {
+     "w": 54,
+     "who": "alien",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "start_word": 55,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hold",
+     "hold": "earth",
+     "expr": "happy"
+    }
+   ],
+   "keys": [
+    {
+     "w": 55,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 61,
+     "frame": "kid"
+    },
+    {
+     "w": 67,
+     "frame": "kid:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 67,
+     "who": "kid",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "night",
+   "start_word": 72,
+   "set": "street",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 430,
+     "y": 1660,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.2,
+     "pose": "hold",
+     "hold": "earth",
+     "expr": "scared"
+    },
+    {
+     "id": "cop",
+     "type": "cop",
+     "x": 1350,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "deadpan"
+    }
+   ],
+   "keys": [
+    {
+     "w": 72,
+     "frame": [
+      540,
+      1150,
+      1900
+     ]
+    },
+    {
+     "w": 75,
+     "frame": "kid"
+    },
+    {
+     "w": 83,
+     "frame": "kid:full"
+    },
+    {
+     "w": 89,
+     "frame": "kid:face"
+    },
+    {
+     "w": 92,
+     "frame": "kid"
+    },
+    {
+     "w": 98,
+     "frame": "kid:face"
+    },
+    {
+     "w": 102,
+     "frame": "two"
+    },
+    {
+     "w": 106,
+     "frame": "cop:face"
+    },
+    {
+     "w": 109,
+     "frame": "kid"
+    }
+   ],
+   "acts": [
+    {
+     "w": 83,
+     "who": "kid",
+     "pose": "hold",
+     "hold": "sign:FOR SALE",
+     "expr": "happy"
+    },
+    {
+     "w": 89,
+     "who": "kid",
+     "expr": "sad"
+    },
+    {
+     "w": 92,
+     "who": "kid",
+     "pose": "hold",
+     "hold": "sign:FREE",
+     "expr": "happy"
+    },
+    {
+     "w": 98,
+     "who": "kid",
+     "expr": "sad"
+    },
+    {
+     "w": 100,
+     "who": "cop",
+     "x": 760,
+     "dur": 1.4
+    },
+    {
+     "w": 102,
+     "who": "cop",
+     "talk": true
+    },
+    {
+     "w": 106,
+     "who": "cop",
+     "talk": false
+    },
+    {
+     "w": 109,
+     "who": "cop",
+     "x": -300,
+     "dur": 2.4
+    },
+    {
+     "w": 109,
+     "who": "kid",
+     "pose": "stand",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "id": "explain",
+   "start_word": 112,
+   "set": "planet_shop",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "alien",
+     "type": "alien",
+     "x": 640,
+     "y": 1290,
+     "scale": 1.0,
+     "z": 1.04,
+     "face": -0.2,
+     "dir": -1,
+     "pose": "think",
+     "expr": "neutral",
+     "shadow": false
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 800,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 0.95,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "arms_crossed",
+     "expr": "angry"
+    }
+   ],
+   "keys": [
+    {
+     "w": 112,
+     "frame": "two"
+    },
+    {
+     "w": 123,
+     "frame": "alien:face"
+    },
+    {
+     "w": 128,
+     "frame": [
+      540,
+      640,
+      1200
+     ]
+    },
+    {
+     "w": 140,
+     "frame": [
+      330,
+      1180,
+      820
+     ]
+    },
+    {
+     "w": 154,
+     "frame": "kid:face"
+    },
+    {
+     "w": 163,
+     "frame": "alien:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 123,
+     "who": "alien",
+     "pose": "point"
+    },
+    {
+     "w": 154,
+     "who": "kid",
+     "pose": "stand",
+     "expr": "shocked"
+    },
+    {
+     "w": 163,
+     "who": "alien",
+     "pose": "shrug",
+     "expr": "sly",
+     "talk": true
+    },
+    {
+     "w": 173,
+     "who": "alien",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "flashback",
+   "start_word": 174,
+   "set": "prehistoric",
+   "mood": "dream",
+   "cast": [
+    {
+     "id": "owner",
+     "type": "boss",
+     "x": 380,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "scared"
+    },
+    {
+     "id": "dino",
+     "type": "dino",
+     "x": 740,
+     "y": 1720,
+     "scale": 0.85,
+     "z": 1.0,
+     "dir": -1,
+     "expr": "happy"
+    }
+   ],
+   "keys": [
+    {
+     "w": 174,
+     "frame": [
+      540,
+      1300,
+      1900
+     ]
+    },
+    {
+     "w": 179,
+     "frame": "two"
+    },
+    {
+     "w": 183,
+     "frame": "dino"
+    },
+    {
+     "w": 186,
+     "frame": "owner:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 183,
+     "who": "owner",
+     "pose": "point",
+     "expr": "angry",
+     "talk": true
+    },
+    {
+     "w": 189,
+     "who": "owner",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 190,
+   "set": "planet_shop",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "alien",
+     "type": "alien",
+     "x": 640,
+     "y": 1290,
+     "scale": 1.0,
+     "z": 1.04,
+     "face": -0.2,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "neutral",
+     "shadow": false
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 800,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 0.95,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "deadpan"
+    }
+   ],
+   "keys": [
+    {
+     "w": 190,
+     "frame": "two"
+    },
+    {
+     "w": 198,
+     "frame": "kid"
+    },
+    {
+     "w": 205,
+     "frame": [
+      330,
+      1180,
+      820
+     ]
+    },
+    {
+     "w": 219,
+     "frame": "two"
+    },
+    {
+     "w": 229,
+     "frame": "alien:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 198,
+     "who": "kid",
+     "pose": "hold",
+     "hold": "tag:1¢",
+     "expr": "sad"
+    },
+    {
+     "w": 219,
+     "who": "alien",
+     "expr": "sly"
+    },
+    {
+     "w": 229,
+     "who": "alien",
+     "pose": "cheer",
+     "expr": "smug"
+    }
+   ]
+  }
+ ]
+}

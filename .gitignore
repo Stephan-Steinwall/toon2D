@@ -1,0 +1,9 @@
+# render outputs and caches (rebuilt by the tool)
+.cache/
+.models/
+chunks/
+stills/
+plan.json
+*.mp4
+__pycache__/
+.venv/
