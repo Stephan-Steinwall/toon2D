@@ -7,6 +7,7 @@ Each folder is a toon2d project: `script.txt`, `storyboard.json`, `voice.wav` (E
 |---|---|---|---|
 | `moon-coins` | The bundled demo: a knight pays a baker in moon coins | George (ElevenLabs) | 17 s |
 | `99-cent-planet` | Earth costs 99¢ in a space shop; a kid buys it and learns why | Mike - 2D & 3D POV/Storytime (ElevenLabs, `zfc8CJQpe8Kqyl0vvCzo`) | 77 s |
+| `week01/` | Toon Logic week 1: seven scripts with captions and fact notes (see `week01/README.md`) | Mike | 65–75 s each |
 
 Re-render a project (words.json is kept, so no speech model is needed):
 
