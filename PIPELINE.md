@@ -78,7 +78,9 @@ Canadian viewers. Videos are made with the toon2d engine in this repo. Voices co
 * Allowed network hosts on the Default environment: `elevenlabsusercontent.com` (voice downloads),
   `huggingface.co` and `us.aws.cdn.hf.co` (Whisper model).
 
-## Status (week 1)
-* Done: scripts and posting copy for all 7; Saturday and Sunday rendered; new art built (Paris, supermarket, flood,
-  soldier, emperor, emu, horse, fish, truck, wagon, pudding, ticket, big sign).
-* Next: voices, storyboards and renders for Monday to Friday; logo and cover from the Nano Banana prompts.
+## Status (Nov 30, 2026)
+* Posting started Sat Nov 28 (Emperor's New Clothes) and Sun Nov 29 (The First Excuse). The calendar runs daily from
+  Nov 28 to Jan 5; Christmas and New Year episodes keep their dates.
+* Rendered and checked: Eiffel Tower (Nov 30), Pudding Guy (Dec 1), 99-Cent Planet (Dec 2), Driving Sides (Dec 3),
+  Emu War (Dec 4). Scripted: The Free Moon (Dec 9).
+* Next: scripts for Dec 5 onward (nine new episodes were added for Dec 5–16 when the calendar moved), logo and cover.
