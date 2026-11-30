@@ -22,10 +22,23 @@ def _band_painter(G, tiles, objs, z0, z1, fog=None, back=None):
     fog=(rgb, max_alpha, depth_px): screen-space gradient toward the horizon, identical in all bands.
     back=(rgb, alpha): backlight shade growing toward the bottom of frame (sunset/dawn)."""
     def paint(cv):
+        soft = z1 < 500                                 # every band but the farthest fades its far ground edge
+        if soft:
+            cv.saveLayer()
         for img, tw, td, xr, kw in tiles:
             # the ground fill reaches nearer than the band's own range: on deep push-ins the nearer band's
             # plane moves more than this one, and the extra ground hides any gap between them
             G.tile(cv, img, tw, td, xr=xr, zr=(max(0.35, z0 * 0.55), z1), **kw)
+        if soft:
+            # On a low push-in a nearer band's plane magnifies more than the bands behind it, so a hard far edge
+            # of its ground would rise over their scenery (a water tower's legs, a facade's shopfronts). Fading
+            # the last 40 % of its depth lets the farther band's ground and objects show through instead.
+            y_far, y_soft = G.h0 + G.K / z1, G.h0 + G.K / (z1 * 0.6)
+            p = skia.Paint(AntiAlias=True)
+            p.setShader(lin_grad((0, y_soft), (0, y_far), [argb('#000000', 1.0), argb('#000000', 0.0)]))
+            p.setBlendMode(skia.BlendMode.kDstIn)
+            cv.drawRect(skia.Rect.MakeLTRB(-3000, y_far - 6, 4000, y_soft), p)
+            cv.restore()
         for Z, fn in sorted(objs, key=lambda o: -o[0]):
             if z0 <= Z < z1:
                 fn(cv)
