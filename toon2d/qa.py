@@ -38,8 +38,9 @@ def run(project):
     for c in p['captions']:
         ok(len(c['words']) <= 2, 'caption with %d words: %s' % (len(c['words']), c['words']))
         for ln in (' '.join(c['words']),):
-            if text_width(ln.lower(), CAP_SIZE) > CAP_MAX_W and len(c['words']) == 1:
-                warns.append('caption wider than safe zone: %s' % ln)
+            wdt = text_width(ln.lower(), CAP_SIZE)
+            if wdt > CAP_MAX_W and len(c['words']) == 1 and CAP_MAX_W / wdt < 0.6:
+                warns.append('caption shrunk below 60%% to fit the safe zone: %s' % ln)
     # push-in vs pull-out share from the plan
     ins = outs = 0
     for s in p['scenes']:

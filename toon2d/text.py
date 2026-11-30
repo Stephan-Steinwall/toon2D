@@ -63,6 +63,9 @@ def draw_caption(cv, words, age, W=1080, H=1920, size=CAP_SIZE):
         sc = 1.06 - (k - 0.6) / 0.4 * 0.06
     alpha = min(1.0, age / 0.05 + 0.3)
     lines = caption_lines(words, size)
+    widest = max(font(size).measureText(ln) for ln in lines)
+    if widest > CAP_MAX_W:                                  # one very long word: shrink it to fit the safe zone
+        size = size * CAP_MAX_W / widest
     lh = size * 1.08
     cy = H * CAP_Y - (len(lines) - 1) * lh / 2
     cv.save()
