@@ -123,12 +123,14 @@ def paris(mood):
              (tx.bricks(720, 720, bw=90, bh=60, base='#7a7488', mortar='#4a4658', seed=22, ink_a=0.35), 1.6, 1.6, (-3.4, 3.4), {})]
     objs = []
 
-    def curbs(cv):
-        for sgn in (-1, 1):
-            G.line(cv, sgn * 3.4, 0.4, sgn * 3.4, 900, stroke('#e0d8d0', 9))
-            G.line(cv, sgn * 3.55, 0.4, sgn * 3.55, 900, ink(2.6))
-    for zz in (0.36, 5.9, 39.0):
-        objs.append((zz, curbs))
+    def make_curbs(za, zb):
+        def curbs(cv):                                   # each band draws only its own stretch of curb
+            for sgn in (-1, 1):
+                G.line(cv, sgn * 3.4, za, sgn * 3.4, zb, stroke('#e0d8d0', 9))
+                G.line(cv, sgn * 3.55, za, sgn * 3.55, zb, ink(2.6))
+        return curbs
+    for zz, za, zb in ((1.0, 0.4, 6.0), (8.0, 3.2, 13.0), (20.0, 6.9, 40.0), (100.0, 20.9, 900.0)):
+        objs.append((zz, make_curbs(za, zb)))
 
     stones = ['#efe2c8', '#e8d6b6', '#f2e8d4', '#e4d2b0']
     awnings = ['#b8322f', '#2f6a4a', '#2a4f8a', '#b8322f', '#6a2a5a']
@@ -305,21 +307,21 @@ def supermarket(mood):
         pool(cv, 540, 1700, 520, 120, (255, 250, 230), 0.25)
 
     def near(cv):
-        # a pyramid of pudding cups on a display crate close to the lens, bottom left
-        cv.drawPath(rrect(-160, 1640, 520, 400, 10), fill('#b07a48')); cv.drawPath(rrect(-160, 1640, 520, 400, 10), ink(6))
-        for k in range(4):
-            cv.drawLine(-160, 1700 + k * 80, 360, 1700 + k * 80, stroke('#7a4a2e', 6))
-        for row, n in enumerate((5, 4, 3)):
+        # a small pyramid of pudding cups on a low crate, peeking in at the bottom-left corner
+        cv.drawPath(rrect(-240, 1800, 470, 300, 10), fill('#b07a48')); cv.drawPath(rrect(-240, 1800, 470, 300, 10), ink(6))
+        for k in range(3):
+            cv.drawLine(-240, 1850 + k * 70, 230, 1850 + k * 70, stroke('#7a4a2e', 6))
+        for row, n in enumerate((4, 3, 2)):
             for i in range(n):
-                x = -120 + row * 50 + i * 100
-                y = 1640 - row * 96
-                cup = path_poly([(x, y - 92), (x + 90, y - 92), (x + 78, y), (x + 12, y)])
+                x = -210 + row * 48 + i * 96
+                y = 1800 - row * 88
+                cup = path_poly([(x, y - 84), (x + 84, y - 84), (x + 73, y), (x + 11, y)])
                 cv.drawPath(cup, fill('#f4ece0')); cv.drawPath(cup, ink(5))
-                cv.drawRect(skia.Rect.MakeLTRB(x + 6, y - 70, x + 84, y - 42), fill('#6a3a26'))
-                cv.drawPath(rrect(x - 6, y - 104, 102, 16, 5), fill('#3f8ac8')); cv.drawPath(rrect(x - 6, y - 104, 102, 16, 5), ink(4))
-        tag = rrect(200, 1300, 170, 90, 10)
+                cv.drawRect(skia.Rect.MakeLTRB(x + 6, y - 64, x + 78, y - 38), fill('#6a3a26'))
+                cv.drawPath(rrect(x - 6, y - 96, 96, 15, 5), fill('#3f8ac8')); cv.drawPath(rrect(x - 6, y - 96, 96, 15, 5), ink(4))
+        tag = rrect(120, 1560, 150, 80, 10)
         cv.drawPath(tag, fill('#f2c640')); cv.drawPath(tag, ink(5))
-        draw_text(cv, '25¢', 285, 1365, 54, '#b8322f')
+        draw_text(cv, '25\u00a2', 195, 1617, 48, '#b8322f')
 
     return [
         ('aisle', 1.5, aisle, dict(lights=lights_aisle)),

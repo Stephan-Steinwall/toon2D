@@ -80,6 +80,13 @@ Re-render the sheets with `python tools/preview_sheets.py OUT --cast --sets pari
 * `{"flood": Y}` on any set: standing water with a foam line at y = Y (set pixels), drawn in front of the actors' legs
   (street ~1560, kitchen ~1480, office ~1500).
 * `prehistoric` `{"camp": true}`: a full-size campfire in the acting area at about (520, 1700). Keep actors beside it.
+* `desert_rails` `{"rails": false}`: open outback sand with dry scrub tufts instead of the railway (outback, the Old West).
+* `field` `{"grass": "#6a9a3e"}`: grass colour (the default tan suits sunset and wheat country; green reads as an English lane).
+
+### Camera notes
+* Actor framings (`"<id>"`, `"<id>:face"`, `"two"`, `"all"`) aim where the actors are once the camera move settles,
+  so they follow walks and runs. Explicit `[cx, cy, h]` frames stay where you put them.
+* Within one depth plane, actors draw in cast order: list a horse before its rider, and anyone standing behind first.
 
 ### New characters (`"type"`)
 `soldier` (khaki tunic, Australian slouch hat), `emperor` (navy coat, gold buttons, bicorne with cockade).

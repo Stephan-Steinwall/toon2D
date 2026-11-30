@@ -62,7 +62,9 @@ def hold_fn(name):
         return lambda cv, t, md: pr.price_tag(cv, 0, -40, txt, s=0.5)
     if name.startswith('newspaper:'):
         hl = name.split(':', 1)[1].replace('|', '\n')
-        return lambda cv, t, md: pr.newspaper(cv, 0, -160, s=0.45, headline=hl)
+        f = lambda cv, t, md: pr.newspaper(cv, 0, -160, s=0.45, headline=hl)
+        f.dx = -95.0                                       # held out in front, clear of the face
+        return f
     return None
 
 

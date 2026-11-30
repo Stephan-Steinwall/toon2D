@@ -44,6 +44,8 @@ Canadian viewers. Videos are made with the toon2d engine in this repo. Voices co
     * empty frames, floating characters (no "sit" without a seat), characters hidden behind props
     * mirrored or covered text, unreadable signs (use `bigsign:` for payoff signs)
     * faces cut by the frame edge (run the face check on the plan; in crowds use group framings)
+    * rails, roads or props that make no sense for the story (e.g. a 1700s wagon on train tracks: use
+      `desert_rails` with `{"rails": false}`), and text that runs off a sign or newspaper
 11. **Render, join, check:** `render PROJECT --workers 4` until DONE, then `join` and `check` (must say CHECK PASSED;
     the only accepted warning is a length over 70 s). Pull frames from `final.mp4` for a last look.
 12. **Save:** commit the project (script, storyboard, voice, timings, copy) and any engine changes, then push to

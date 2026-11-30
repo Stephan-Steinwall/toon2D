@@ -60,6 +60,18 @@ def resolve_frame(fr, cast, default=(540, 960, 1920)):
     raise ValueError('unknown frame %r' % (fr,))
 
 
+FRAME_SETTLE = 0.65             # seconds: a framing aims where its actors are once the camera move has settled
+
+
+def _cast_at(cast, acts, words, t):
+    """Cast entries moved to where each actor is at time t, so an actor framing follows walks and runs."""
+    out = []
+    for c in cast:
+        st = actor_state(c, acts, words, t)
+        out.append(dict(c, x=st['x'], y=st['y']))
+    return out
+
+
 def plan(story, words, total=None):
     n = len(words)
     end_t = (total if total else words[-1]['e']) + story.get('end_pad', 0.68)
@@ -74,9 +86,9 @@ def plan(story, words, total=None):
         kf = []
         for k in keys:
             t = 0.0 if (si == 0 and k['w'] == sc['start_word']) else onset(words, k['w'])
-            kf.append([t, resolve_frame(k.get('frame'), cast), k.get('roll', 0.0), True])
+            kf.append([t, resolve_frame(k.get('frame'), _cast_at(cast, sc.get('acts', []), words, t + FRAME_SETTLE)), k.get('roll', 0.0), True])
         if not kf or kf[0][0] > t0 + 0.05:
-            kf.insert(0, [t0, resolve_frame(sc.get('frame', 'two' if cast else 'wide'), cast), 0.0, True])
+            kf.insert(0, [t0, resolve_frame(sc.get('frame', 'two' if cast else 'wide'), _cast_at(cast, sc.get('acts', []), words, t0 + FRAME_SETTLE)), 0.0, True])
         # sentence starts inside the scene also get a beat when no author key is near
         ws = [i for i in range(n) if t0 <= words[i]['s'] < t1]
         sent_starts = [i for i in ws if i == 0 or words[i]['sent'] != words[i - 1]['sent']]

@@ -1,0 +1,699 @@
+{
+ "title": "The Great Emu War",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "desert_rails",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "soldier",
+     "type": "soldier",
+     "x": 320,
+     "y": 1860,
+     "scale": 1.0,
+     "z": 0.98,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "emu",
+     "type": "emu",
+     "x": 690,
+     "y": 1880,
+     "scale": 0.75,
+     "z": 0.98,
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      600,
+      1480,
+      850
+     ]
+    },
+    {
+     "w": 3,
+     "frame": [
+      500,
+      1450,
+      1500
+     ]
+    },
+    {
+     "w": 8,
+     "frame": [
+      500,
+      1450,
+      1350
+     ]
+    },
+    {
+     "w": 10,
+     "frame": "soldier:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 8,
+     "who": "soldier",
+     "expr": "shocked"
+    },
+    {
+     "w": 10,
+     "who": "soldier",
+     "pose": "shrug",
+     "expr": "sad"
+    }
+   ],
+   "set_args": {
+    "rails": false
+   }
+  },
+  {
+   "id": "farm",
+   "start_word": 12,
+   "set": "field",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "emu2",
+     "type": "emu",
+     "x": 870,
+     "y": 1950,
+     "scale": 0.6,
+     "z": 0.9,
+     "dir": -1
+    },
+    {
+     "id": "farmer",
+     "type": "worker",
+     "x": 290,
+     "y": 1990,
+     "scale": 1.1,
+     "z": 0.9,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hat": "slouch",
+     "torso": "#5a8a4a",
+     "pants": "#4a3a2e",
+     "prop": null
+    },
+    {
+     "id": "emu1",
+     "type": "emu",
+     "x": 630,
+     "y": 2000,
+     "scale": 0.65,
+     "z": 0.9,
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 12,
+     "frame": [
+      560,
+      1500,
+      1700
+     ]
+    },
+    {
+     "w": 15,
+     "frame": "farmer"
+    },
+    {
+     "w": 19,
+     "frame": [
+      740,
+      1640,
+      1250
+     ]
+    },
+    {
+     "w": 23,
+     "frame": [
+      560,
+      1660,
+      950
+     ]
+    },
+    {
+     "w": 27,
+     "frame": [
+      740,
+      1640,
+      1250
+     ]
+    },
+    {
+     "w": 31,
+     "frame": "farmer:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 19,
+     "who": "farmer",
+     "expr": "shocked"
+    },
+    {
+     "w": 27,
+     "who": "emu1",
+     "pose": "run",
+     "x": 560,
+     "dur": 0.8
+    },
+    {
+     "w": 29,
+     "who": "emu1",
+     "pose": "stand"
+    },
+    {
+     "w": 31,
+     "who": "farmer",
+     "pose": "point",
+     "expr": "angry"
+    }
+   ]
+  },
+  {
+   "id": "army",
+   "start_word": 39,
+   "set": "desert_rails",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "soldier2",
+     "type": "soldier",
+     "x": 200,
+     "y": 1830,
+     "scale": 0.95,
+     "z": 0.98,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hair": "cowlick"
+    },
+    {
+     "id": "truck",
+     "type": "truck",
+     "x": 790,
+     "y": 1820,
+     "scale": 0.55,
+     "z": 0.98,
+     "dir": -1,
+     "gun": true
+    },
+    {
+     "id": "major",
+     "type": "soldier",
+     "x": 380,
+     "y": 1880,
+     "scale": 1.1,
+     "z": 0.98,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "hips",
+     "expr": "smug",
+     "moustache": true,
+     "hair": "slick_grey"
+    }
+   ],
+   "keys": [
+    {
+     "w": 39,
+     "frame": [
+      540,
+      1450,
+      1800
+     ]
+    },
+    {
+     "w": 43,
+     "frame": "major"
+    },
+    {
+     "w": 45,
+     "frame": [
+      270,
+      1500,
+      1300
+     ]
+    },
+    {
+     "w": 49,
+     "frame": [
+      790,
+      1560,
+      1000
+     ]
+    },
+    {
+     "w": 52,
+     "frame": [
+      600,
+      1500,
+      1500
+     ]
+    },
+    {
+     "w": 55,
+     "frame": "major:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 52,
+     "who": "major",
+     "pose": "point"
+    },
+    {
+     "w": 55,
+     "who": "major",
+     "pose": "cheer",
+     "expr": "laughing"
+    }
+   ],
+   "set_args": {
+    "rails": false
+   }
+  },
+  {
+   "id": "battle",
+   "start_word": 60,
+   "set": "desert_rails",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "truck",
+     "type": "truck",
+     "x": 790,
+     "y": 1820,
+     "scale": 0.55,
+     "z": 0.98,
+     "dir": 1,
+     "gun": true
+    },
+    {
+     "id": "major",
+     "type": "soldier",
+     "x": 380,
+     "y": 1880,
+     "scale": 1.1,
+     "z": 0.98,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "moustache": true,
+     "hair": "slick_grey"
+    },
+    {
+     "id": "emu2",
+     "type": "emu",
+     "x": 900,
+     "y": 1900,
+     "scale": 0.65,
+     "z": 0.98,
+     "dir": -1
+    },
+    {
+     "id": "emu1",
+     "type": "emu",
+     "x": 640,
+     "y": 1930,
+     "scale": 0.7,
+     "z": 0.98,
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 60,
+     "frame": [
+      560,
+      1450,
+      1800
+     ]
+    },
+    {
+     "w": 64,
+     "frame": [
+      700,
+      1580,
+      1200
+     ]
+    },
+    {
+     "w": 69,
+     "frame": [
+      540,
+      1450,
+      1900
+     ]
+    },
+    {
+     "w": 75,
+     "frame": [
+      600,
+      1500,
+      1600
+     ]
+    },
+    {
+     "w": 81,
+     "frame": [
+      640,
+      1520,
+      1150
+     ]
+    },
+    {
+     "w": 87,
+     "frame": [
+      380,
+      1480,
+      1150
+     ]
+    },
+    {
+     "w": 92,
+     "frame": [
+      790,
+      1560,
+      1050
+     ]
+    },
+    {
+     "w": 101,
+     "frame": [
+      820,
+      1500,
+      1600
+     ]
+    },
+    {
+     "w": 106,
+     "frame": "major:face"
+    },
+    {
+     "w": 110,
+     "frame": [
+      360,
+      1450,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 60,
+     "who": "major",
+     "expr": "smug"
+    },
+    {
+     "w": 66,
+     "who": "emu1",
+     "pose": "run",
+     "x": -350,
+     "dur": 1.4
+    },
+    {
+     "w": 66,
+     "who": "emu2",
+     "pose": "run",
+     "x": 1450,
+     "dur": 1.4
+    },
+    {
+     "w": 66,
+     "who": "major",
+     "expr": "shocked"
+    },
+    {
+     "w": 75,
+     "who": "emu1",
+     "pose": "stand",
+     "x": 640,
+     "dur": 2.0
+    },
+    {
+     "w": 75,
+     "who": "emu2",
+     "pose": "stand",
+     "x": 900,
+     "dur": 2.0
+    },
+    {
+     "w": 75,
+     "who": "major",
+     "expr": "sly"
+    },
+    {
+     "w": 92,
+     "who": "truck",
+     "pose": "drive"
+    },
+    {
+     "w": 101,
+     "who": "emu1",
+     "pose": "run",
+     "x": 1500,
+     "dur": 1.3
+    },
+    {
+     "w": 101,
+     "who": "emu2",
+     "pose": "run",
+     "x": 1650,
+     "dur": 1.3
+    },
+    {
+     "w": 101,
+     "who": "truck",
+     "x": 1100,
+     "dur": 3.0
+    },
+    {
+     "w": 106,
+     "who": "major",
+     "pose": "shrug",
+     "expr": "sad"
+    },
+    {
+     "w": 87,
+     "who": "major",
+     "pose": "shrug",
+     "expr": "angry"
+    }
+   ],
+   "set_args": {
+    "rails": false
+   }
+  },
+  {
+   "id": "explain",
+   "start_word": 116,
+   "set": "desert_rails",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "major",
+     "type": "soldier",
+     "x": 300,
+     "y": 1880,
+     "scale": 1.1,
+     "z": 0.98,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "sad",
+     "moustache": true,
+     "hair": "slick_grey"
+    },
+    {
+     "id": "emu",
+     "type": "emu",
+     "x": 640,
+     "y": 1900,
+     "scale": 0.8,
+     "z": 0.98,
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 116,
+     "frame": "major:face"
+    },
+    {
+     "w": 125,
+     "frame": [
+      520,
+      1480,
+      900
+     ]
+    },
+    {
+     "w": 130,
+     "frame": [
+      560,
+      1500,
+      1350
+     ]
+    },
+    {
+     "w": 134,
+     "frame": [
+      500,
+      1450,
+      1700
+     ]
+    },
+    {
+     "w": 145,
+     "frame": "major:face"
+    },
+    {
+     "w": 156,
+     "frame": [
+      450,
+      1450,
+      1450
+     ]
+    },
+    {
+     "w": 164,
+     "frame": [
+      520,
+      1480,
+      900
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 145,
+     "who": "major",
+     "pose": "shrug",
+     "expr": "deadpan"
+    },
+    {
+     "w": 156,
+     "who": "major",
+     "pose": "point",
+     "expr": "shocked"
+    },
+    {
+     "w": 164,
+     "who": "emu",
+     "expr": "shocked"
+    }
+   ],
+   "set_args": {
+    "rails": false
+   }
+  },
+  {
+   "id": "ending",
+   "start_word": 171,
+   "set": "field",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "major",
+     "type": "soldier",
+     "x": 250,
+     "y": 1990,
+     "scale": 1.0,
+     "z": 0.9,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "moustache": true,
+     "hair": "slick_grey"
+    },
+    {
+     "id": "emu",
+     "type": "emu",
+     "x": 660,
+     "y": 1990,
+     "scale": 0.85,
+     "z": 0.9,
+     "dir": -1
+    }
+   ],
+   "keys": [
+    {
+     "w": 171,
+     "frame": [
+      450,
+      1520,
+      1700
+     ]
+    },
+    {
+     "w": 179,
+     "frame": "major:face"
+    },
+    {
+     "w": 184,
+     "frame": [
+      660,
+      1580,
+      1300
+     ]
+    },
+    {
+     "w": 187,
+     "frame": [
+      560,
+      1520,
+      1600
+     ]
+    },
+    {
+     "w": 195,
+     "frame": [
+      660,
+      1520,
+      1200
+     ]
+    },
+    {
+     "w": 199,
+     "frame": [
+      545,
+      1540,
+      900
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 179,
+     "who": "major",
+     "pose": "shrug",
+     "expr": "sad"
+    }
+   ]
+  }
+ ]
+}

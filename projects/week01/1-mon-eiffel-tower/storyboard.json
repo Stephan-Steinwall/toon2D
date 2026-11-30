@@ -1,0 +1,619 @@
+{
+ "title": "The Man Who Sold the Eiffel Tower",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "paris",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "lustig",
+     "type": "boss",
+     "x": 540,
+     "y": 1720,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hips",
+     "expr": "smug",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      548,
+      560,
+      820
+     ]
+    },
+    {
+     "w": 4,
+     "frame": "lustig:full"
+    },
+    {
+     "w": 8,
+     "frame": "lustig:face"
+    },
+    {
+     "w": 12,
+     "frame": "lustig"
+    },
+    {
+     "w": 20,
+     "frame": "lustig"
+    },
+    {
+     "w": 25,
+     "frame": [
+      548,
+      600,
+      1000
+     ]
+    },
+    {
+     "w": 33,
+     "frame": "lustig:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 8,
+     "who": "lustig",
+     "expr": "sly"
+    },
+    {
+     "w": 12,
+     "who": "lustig",
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "w": 20,
+     "who": "lustig",
+     "pose": "hold",
+     "hold": "newspaper:EIFFEL TOWER|TOO COSTLY TO FIX",
+     "expr": "shocked"
+    },
+    {
+     "w": 33,
+     "who": "lustig",
+     "expr": "sly"
+    }
+   ]
+  },
+  {
+   "id": "meeting",
+   "start_word": 37,
+   "set": "office",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "dealer",
+     "type": "worker",
+     "x": 200,
+     "y": 1730,
+     "scale": 1.0,
+     "z": 0.95,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hat": null,
+     "torso": "#7a5a3a",
+     "pants": "#3a2e2a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null,
+     "hair": "slick_grey"
+    },
+    {
+     "id": "poisson",
+     "type": "worker",
+     "x": 450,
+     "y": 1745,
+     "scale": 1.0,
+     "z": 0.95,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hat": null,
+     "torso": "#4a6a8a",
+     "pants": "#2e3a4a",
+     "parts": [
+      "collar",
+      "center_buttons"
+     ],
+     "moustache": true,
+     "prop": null,
+     "hair": "tuft_brown"
+    },
+    {
+     "id": "lustig",
+     "type": "boss",
+     "x": 820,
+     "y": 1720,
+     "scale": 1.1,
+     "z": 0.95,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "hips",
+     "expr": "smug",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 37,
+     "frame": "lustig"
+    },
+    {
+     "w": 44,
+     "frame": [
+      520,
+      1350,
+      1500
+     ]
+    },
+    {
+     "w": 57,
+     "frame": "lustig:face"
+    },
+    {
+     "w": 69,
+     "frame": "lustig"
+    },
+    {
+     "w": 75,
+     "frame": [
+      330,
+      1380,
+      1150
+     ]
+    },
+    {
+     "w": 81,
+     "frame": "poisson:face"
+    },
+    {
+     "w": 86,
+     "frame": "poisson"
+    },
+    {
+     "w": 91,
+     "frame": "lustig"
+    },
+    {
+     "w": 101,
+     "frame": [
+      520,
+      1350,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 39,
+     "who": "lustig",
+     "pose": "hold",
+     "hold": "tag:OFFICIAL",
+     "expr": "sly"
+    },
+    {
+     "w": 44,
+     "who": "lustig",
+     "pose": "hips",
+     "hold": null,
+     "expr": "smug"
+    },
+    {
+     "w": 57,
+     "who": "lustig",
+     "pose": "point",
+     "talk": true
+    },
+    {
+     "w": 68,
+     "who": "lustig",
+     "talk": false
+    },
+    {
+     "w": 69,
+     "who": "lustig",
+     "expr": "sly",
+     "talk": true
+    },
+    {
+     "w": 74,
+     "who": "lustig",
+     "talk": false
+    },
+    {
+     "w": 75,
+     "who": "dealer",
+     "expr": "deadpan"
+    },
+    {
+     "w": 75,
+     "who": "poisson",
+     "expr": "deadpan"
+    },
+    {
+     "w": 81,
+     "who": "poisson",
+     "pose": "cheer",
+     "expr": "happy"
+    },
+    {
+     "w": 91,
+     "who": "lustig",
+     "pose": "hold",
+     "hold": "tag:PAID",
+     "expr": "smug"
+    },
+    {
+     "w": 91,
+     "who": "poisson",
+     "pose": "stand",
+     "expr": "happy"
+    },
+    {
+     "w": 101,
+     "who": "lustig",
+     "x": 1350,
+     "dur": 1.2,
+     "hold": null,
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "waiting",
+   "start_word": 105,
+   "set": "street",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "lustig",
+     "type": "boss",
+     "x": 540,
+     "y": 1700,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hold",
+     "expr": "scared",
+     "prop": null,
+     "hold": "newspaper:NO NEWS|ALL QUIET"
+    }
+   ],
+   "keys": [
+    {
+     "w": 105,
+     "frame": [
+      540,
+      1150,
+      1900
+     ]
+    },
+    {
+     "w": 107,
+     "frame": "lustig"
+    },
+    {
+     "w": 111,
+     "frame": "lustig:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 111,
+     "who": "lustig",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "explain",
+   "start_word": 114,
+   "set": "paris",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "poisson",
+     "type": "worker",
+     "x": 540,
+     "y": 1720,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hat": null,
+     "torso": "#4a6a8a",
+     "pants": "#2e3a4a",
+     "parts": [
+      "collar",
+      "center_buttons"
+     ],
+     "moustache": true,
+     "prop": null,
+     "hair": "tuft_brown"
+    }
+   ],
+   "keys": [
+    {
+     "w": 114,
+     "frame": [
+      548,
+      560,
+      820
+     ]
+    },
+    {
+     "w": 121,
+     "frame": [
+      548,
+      900,
+      1500
+     ]
+    },
+    {
+     "w": 125,
+     "frame": "poisson"
+    },
+    {
+     "w": 132,
+     "frame": "poisson:face"
+    },
+    {
+     "w": 145,
+     "frame": "poisson:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 125,
+     "who": "poisson",
+     "expr": "sad"
+    },
+    {
+     "w": 137,
+     "who": "poisson",
+     "expr": "scared"
+    },
+    {
+     "w": 145,
+     "who": "poisson",
+     "pose": "shrug",
+     "expr": "sad"
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "start_word": 152,
+   "set": "paris",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "cop",
+     "type": "cop",
+     "x": 920,
+     "y": 1620,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "lustig",
+     "type": "boss",
+     "x": 300,
+     "y": 1720,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "hips",
+     "expr": "sly",
+     "prop": null
+    },
+    {
+     "id": "dealer2",
+     "type": "worker",
+     "x": 740,
+     "y": 1735,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "hat": null,
+     "torso": "#3a6a4a",
+     "pants": "#2a3a2e",
+     "parts": [
+      "collar"
+     ],
+     "prop": null,
+     "hair": "cowlick"
+    }
+   ],
+   "keys": [
+    {
+     "w": 152,
+     "frame": [
+      540,
+      1150,
+      1900
+     ]
+    },
+    {
+     "w": 156,
+     "frame": "lustig"
+    },
+    {
+     "w": 161,
+     "frame": "lustig"
+    },
+    {
+     "w": 164,
+     "frame": "dealer2:face"
+    },
+    {
+     "w": 167,
+     "frame": [
+      520,
+      1400,
+      1300
+     ]
+    },
+    {
+     "w": 175,
+     "frame": [
+      820,
+      1380,
+      1300
+     ]
+    },
+    {
+     "w": 179,
+     "frame": [
+      800,
+      1350,
+      1300
+     ]
+    },
+    {
+     "w": 183,
+     "frame": [
+      450,
+      1350,
+      1600
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 161,
+     "who": "lustig",
+     "pose": "hold",
+     "hold": "tag:OFFICIAL",
+     "expr": "smug"
+    },
+    {
+     "w": 167,
+     "who": "lustig",
+     "pose": "point",
+     "hold": null,
+     "talk": true
+    },
+    {
+     "w": 174,
+     "who": "lustig",
+     "talk": false
+    },
+    {
+     "w": 167,
+     "who": "dealer2",
+     "expr": "sly"
+    },
+    {
+     "w": 175,
+     "who": "dealer2",
+     "pose": "point",
+     "expr": "angry"
+    },
+    {
+     "w": 177,
+     "who": "cop",
+     "x": 840,
+     "y": 1700,
+     "dur": 1.0,
+     "pose": "point",
+     "expr": "angry"
+    },
+    {
+     "w": 183,
+     "who": "lustig",
+     "x": -350,
+     "dur": 1.4,
+     "pose": "run",
+     "expr": "scared"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 186,
+   "set": "paris",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "lustig",
+     "type": "boss",
+     "x": 840,
+     "y": 1660,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "think",
+     "expr": "sly",
+     "prop": null
+    },
+    {
+     "id": "cop",
+     "type": "cop",
+     "x": 610,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "hold",
+     "expr": "deadpan",
+     "hold": "bigsign:NOT FOR SALE"
+    }
+   ],
+   "keys": [
+    {
+     "w": 186,
+     "frame": [
+      548,
+      600,
+      900
+     ]
+    },
+    {
+     "w": 194,
+     "frame": [
+      590,
+      1400,
+      1340
+     ]
+    },
+    {
+     "w": 198,
+     "frame": "lustig:face"
+    }
+   ],
+   "acts": []
+  }
+ ]
+}

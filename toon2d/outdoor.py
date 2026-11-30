@@ -55,7 +55,8 @@ def _sky_band(G, m, **kw):
 
 
 # =============================================================================== DESERT / RAILS
-def desert_rails(mood):
+def desert_rails(mood, rails=True):
+    """rails=False: open outback sand with dry scrub tufts instead of the railway down the middle."""
     m = MOODS[mood]
     night = mood in NIGHT
     vx, h0 = 560, 760
@@ -64,7 +65,9 @@ def desert_rails(mood):
     E = {'mid': [], 'far': []}
     sand = tx.sand(900, 900, base='#e08c4c', seed=3)
     track = _track_tile()
-    tiles = [(sand, 5.0, 5.0, (-400, 400), {}), (track, 3.2, 0.65, (-1.6, 1.6), dict(x0=-1.6, repeat_x=False))]
+    tiles = [(sand, 5.0, 5.0, (-400, 400), {})]
+    if rails:
+        tiles.append((track, 3.2, 0.65, (-1.6, 1.6), dict(x0=-1.6, repeat_x=False)))
     objs = []
 
     # -- hoodoos: tall stacked-rock pillars standing in the desert on the left (no continuous wall)
@@ -112,6 +115,25 @@ def desert_rails(mood):
                 x, y = G.proj(X, Z)
                 sk.rock(cv, x, y, G.scale(Z) * rng(sd).uniform(0.2, 0.9), col=rng(sd).choice(['#b06a4a', '#c98a6a', '#8a4a3a']), seed=sd)
             objs.append((Z, rk))
+
+    if not rails:
+        rs = rng(77)
+        for k in range(46):                                   # dry spinifex tufts across the open sand
+            Z = 2.2 * (1.06 ** rs.uniform(0, 45))
+            X = rs.uniform(-9, 9)
+            if abs(X) < 1.4 and Z < 5.5:                      # keep the acting area clear
+                continue
+            def tuft(cv, X=X, Z=Z, sd=k):
+                x, y = G.proj(X, Z)
+                s_ = G.scale(Z)
+                r_ = rng(sd + 500)
+                col = r_.choice(['#b89a4a', '#a88a3e', '#c8aa5a'])
+                for j in range(9):
+                    a = math.radians(-160 + j * 17 + r_.uniform(-6, 6))
+                    L = s_ * r_.uniform(0.25, 0.45)
+                    cv.drawLine(x, y, x + math.cos(a) * L, y + math.sin(a) * L, stroke(col, max(1.2, s_ * 0.025)))
+                cv.drawPath(ellipse(x, y, s_ * 0.22, s_ * 0.05), fill('#7a4a2e', 0.25))
+            objs.append((Z, tuft))
 
     def water_tower(cv):
         X, Z = 5.0, 15.0
@@ -189,18 +211,23 @@ def street(mood):
              (tx.bricks(720, 720, bw=120, bh=60, base='#5a5a7a', mortar='#3a3a52', seed=5, ink_a=0.35), 2.4, 2.4, (-2.9, 2.9), {})]
     objs = []
 
-    def curbs(cv):
-        for sgn in (-1, 1):
-            G.line(cv, sgn * 2.9, 0.4, sgn * 2.9, 900, stroke('#d8d0e0', 9))
-            G.line(cv, sgn * 3.05, 0.4, sgn * 3.05, 900, ink(2.6))
-            G.line(cv, sgn * 2.75, 0.4, sgn * 2.75, 900, ink(1.8, 0.6))
-        z = 2.6
-        while z < 300:
-            q = [G.proj(-0.06, z), G.proj(0.06, z), G.proj(0.06, z + 1.4), G.proj(-0.06, z + 1.4)]
-            cv.drawPath(path_poly(q), fill('#f0d070', 0.9))
-            z += 3.5
-    for zz in (0.36, 5.9, 39.0):
-        objs.append((zz, curbs))   # one per band (drawn first in each band, clipped by the band's ground)
+    def make_curbs(za, zb):
+        """Curb lines and lane dashes only between depths za and zb: each band draws its own stretch, so a
+        nearer band's curbs never run on past its ground into the sky when the planes shift on a push-in."""
+        def curbs(cv):
+            for sgn in (-1, 1):
+                G.line(cv, sgn * 2.9, za, sgn * 2.9, zb, stroke('#d8d0e0', 9))
+                G.line(cv, sgn * 3.05, za, sgn * 3.05, zb, ink(2.6))
+                G.line(cv, sgn * 2.75, za, sgn * 2.75, zb, ink(1.8, 0.6))
+            z = 2.6
+            while z < 300:
+                if za <= z and z + 1.4 <= zb:
+                    q = [G.proj(-0.06, z), G.proj(0.06, z), G.proj(0.06, z + 1.4), G.proj(-0.06, z + 1.4)]
+                    cv.drawPath(path_poly(q), fill('#f0d070', 0.9))
+                z += 3.5
+        return curbs
+    for zz, za, zb in ((1.0, 0.4, 6.0), (8.0, 3.2, 13.0), (20.0, 6.9, 40.0), (100.0, 20.9, 900.0)):
+        objs.append((zz, make_curbs(za, zb)))   # one per band, covering that band's own ground
 
     houses = []
     cols = [('#9fc3c8', '#4f5a8a', '#8a3a3a', '#c8343c'), ('#e8c87a', '#7a4a5a', '#2f5a8a', '#2f8a6a'),
@@ -346,14 +373,14 @@ def street(mood):
 
 
 # =============================================================================== FIELD (sunset / dawn ending)
-def field(mood):
+def field(mood, grass='#b07a48'):
     """Open meadow: a dirt road that bends away to the left, a lone oak with a rope swing on the right,
     round hay bales, a farmhouse and silo on the far hills, a hot-air balloon, sun low on the right."""
     m = MOODS[mood]
     vx, h0 = 520, 930
     G = Ground(vx, h0, 1.5)
     sun = (860, 860, 130)
-    tiles = [(tx.grass(900, 900, base='#b07a48', seed=5, density=1.3, blade=40), 4, 4, (-400, 400), {})]
+    tiles = [(tx.grass(900, 900, base=grass, seed=5, density=1.3, blade=40), 4, 4, (-400, 400), {})]   # grass: e.g. '#6a9a3e' for green
     objs = []
 
     def road_x(Z):

@@ -1,0 +1,604 @@
+{
+ "title": "The Pudding Guy",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "supermarket",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 540,
+     "y": 1700,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hold",
+     "expr": "happy",
+     "hold": "pudding",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      600,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 4,
+     "frame": "david"
+    },
+    {
+     "w": 10,
+     "frame": "david:face"
+    },
+    {
+     "w": 13,
+     "frame": "david"
+    }
+   ],
+   "acts": [
+    {
+     "w": 10,
+     "who": "david",
+     "expr": "smug"
+    },
+    {
+     "w": 13,
+     "who": "david",
+     "hold": "ticket",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "box",
+   "start_word": 15,
+   "set": "kitchen",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hold",
+     "expr": "neutral",
+     "hold": "newspaper:FREE MILES!|10 = 500 MILES",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 15,
+     "frame": [
+      540,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 18,
+     "frame": "david"
+    },
+    {
+     "w": 30,
+     "frame": [
+      770,
+      1230,
+      1050
+     ]
+    },
+    {
+     "w": 38,
+     "frame": [
+      770,
+      1230,
+      1050
+     ]
+    },
+    {
+     "w": 43,
+     "frame": "david:face"
+    },
+    {
+     "w": 49,
+     "frame": "david"
+    }
+   ],
+   "acts": [
+    {
+     "w": 30,
+     "who": "david",
+     "expr": "shocked"
+    },
+    {
+     "w": 43,
+     "who": "david",
+     "expr": "happy"
+    },
+    {
+     "w": 49,
+     "who": "david",
+     "pose": "think",
+     "hold": null,
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "shopping",
+   "start_word": 54,
+   "set": "supermarket",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "cashier",
+     "type": "cashier",
+     "x": 870,
+     "y": 1680,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral",
+     "prop": null
+    },
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 400,
+     "y": 1700,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "smug",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    },
+    {
+     "id": "kid",
+     "type": "kid",
+     "x": 690,
+     "y": 1770,
+     "scale": 0.95,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 54,
+     "frame": [
+      540,
+      1250,
+      1700
+     ]
+    },
+    {
+     "w": 60,
+     "frame": "david"
+    },
+    {
+     "w": 68,
+     "frame": [
+      460,
+      1430,
+      950
+     ]
+    },
+    {
+     "w": 74,
+     "frame": "david"
+    },
+    {
+     "w": 82,
+     "frame": [
+      560,
+      1350,
+      1500
+     ]
+    },
+    {
+     "w": 89,
+     "frame": "david:face"
+    },
+    {
+     "w": 92,
+     "frame": [
+      870,
+      1330,
+      950
+     ]
+    },
+    {
+     "w": 95,
+     "frame": [
+      690,
+      1420,
+      950
+     ]
+    },
+    {
+     "w": 98,
+     "frame": [
+      620,
+      1380,
+      1250
+     ]
+    },
+    {
+     "w": 110,
+     "frame": "david:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 68,
+     "who": "david",
+     "pose": "hold",
+     "hold": "pudding",
+     "expr": "happy"
+    },
+    {
+     "w": 74,
+     "who": "david",
+     "pose": "cheer",
+     "hold": null,
+     "expr": "laughing"
+    },
+    {
+     "w": 89,
+     "who": "david",
+     "pose": "hold",
+     "hold": "pudding",
+     "expr": "smug"
+    },
+    {
+     "w": 92,
+     "who": "cashier",
+     "expr": "shocked"
+    },
+    {
+     "w": 95,
+     "who": "kid",
+     "expr": "shocked"
+    },
+    {
+     "w": 98,
+     "who": "kid",
+     "pose": "point",
+     "talk": true
+    },
+    {
+     "w": 109,
+     "who": "kid",
+     "talk": false
+    },
+    {
+     "w": 110,
+     "who": "david",
+     "hold": "ticket",
+     "talk": true
+    },
+    {
+     "w": 112,
+     "who": "david",
+     "talk": false
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "start_word": 113,
+   "set": "kitchen",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 290,
+     "y": 1650,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "hold",
+     "expr": "sad",
+     "hold": "pudding",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    },
+    {
+     "id": "vol1",
+     "type": "cook",
+     "x": 620,
+     "y": 1655,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "happy",
+     "hat": null,
+     "hair": "bob_brown",
+     "torso": "#2a3a6a",
+     "accent": "#c8343c",
+     "prop": null
+    },
+    {
+     "id": "vol2",
+     "type": "cashier",
+     "x": 870,
+     "y": 1665,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "happy",
+     "hat": null,
+     "torso": "#2a3a6a",
+     "accent": "#c8343c",
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 113,
+     "frame": "david"
+    },
+    {
+     "w": 115,
+     "frame": "david:face"
+    },
+    {
+     "w": 120,
+     "frame": [
+      580,
+      1300,
+      1500
+     ]
+    },
+    {
+     "w": 129,
+     "frame": [
+      740,
+      1330,
+      1250
+     ]
+    },
+    {
+     "w": 134,
+     "frame": [
+      580,
+      1300,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 120,
+     "who": "david",
+     "pose": "point",
+     "hold": null,
+     "expr": "happy"
+    },
+    {
+     "w": 129,
+     "who": "vol1",
+     "pose": "hold",
+     "hold": "pudding"
+    },
+    {
+     "w": 129,
+     "who": "vol2",
+     "pose": "hold",
+     "hold": "pudding"
+    },
+    {
+     "w": 134,
+     "who": "vol1",
+     "pose": "cheer",
+     "hold": null,
+     "expr": "laughing"
+    },
+    {
+     "w": 134,
+     "who": "vol2",
+     "pose": "cheer",
+     "hold": null,
+     "expr": "laughing"
+    },
+    {
+     "w": 134,
+     "who": "david",
+     "pose": "cheer",
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "explain",
+   "start_word": 141,
+   "set": "supermarket",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 540,
+     "y": 1700,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.1,
+     "pose": "hold",
+     "expr": "smug",
+     "hold": "ticket",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 141,
+     "frame": "david:face"
+    },
+    {
+     "w": 148,
+     "frame": "david"
+    },
+    {
+     "w": 160,
+     "frame": "david:face"
+    },
+    {
+     "w": 174,
+     "frame": "david"
+    },
+    {
+     "w": 180,
+     "frame": "david:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 160,
+     "who": "david",
+     "expr": "happy"
+    },
+    {
+     "w": 174,
+     "who": "david",
+     "pose": "shrug",
+     "hold": null,
+     "expr": "smug"
+    },
+    {
+     "w": 180,
+     "who": "david",
+     "pose": "cheer",
+     "expr": "laughing"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 188,
+   "set": "field",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "david",
+     "type": "worker",
+     "x": 560,
+     "y": 1980,
+     "scale": 1.2,
+     "z": 0.9,
+     "face": 0.1,
+     "pose": "hold",
+     "expr": "happy",
+     "hold": "ticket",
+     "hat": null,
+     "hair": "tuft_brown",
+     "torso": "#4a7ac0",
+     "pants": "#3a3e5a",
+     "parts": [
+      "collar",
+      "pockets2"
+     ],
+     "prop": null
+    }
+   ],
+   "keys": [
+    {
+     "w": 188,
+     "frame": [
+      420,
+      800,
+      1500
+     ]
+    },
+    {
+     "w": 199,
+     "frame": "david"
+    },
+    {
+     "w": 208,
+     "frame": "david:face"
+    },
+    {
+     "w": 216,
+     "frame": "david"
+    }
+   ],
+   "acts": [
+    {
+     "w": 216,
+     "who": "david",
+     "hold": "pudding",
+     "expr": "smug"
+    }
+   ]
+  }
+ ]
+}

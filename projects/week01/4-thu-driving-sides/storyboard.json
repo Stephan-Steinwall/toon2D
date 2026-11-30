@@ -1,0 +1,758 @@
+{
+ "title": "Why Brits and Americans Drive on Different Sides",
+ "fps": 30,
+ "end_pad": 0.8,
+ "lowercase": true,
+ "scenes": [
+  {
+   "id": "hook",
+   "start_word": 0,
+   "set": "street",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "brit",
+     "type": "boss",
+     "x": 330,
+     "y": 1700,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "hold",
+     "expr": "happy",
+     "prop": null,
+     "hold": "bigsign:LEFT"
+    },
+    {
+     "id": "yank",
+     "type": "worker",
+     "x": 760,
+     "y": 1710,
+     "scale": 1.05,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "hold",
+     "expr": "happy",
+     "prop": null,
+     "hold": "bigsign:RIGHT"
+    }
+   ],
+   "keys": [
+    {
+     "w": 0,
+     "frame": [
+      330,
+      1450,
+      1000
+     ]
+    },
+    {
+     "w": 5,
+     "frame": [
+      760,
+      1450,
+      1000
+     ]
+    },
+    {
+     "w": 10,
+     "frame": [
+      540,
+      1350,
+      1500
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 10,
+     "who": "brit",
+     "expr": "smug"
+    },
+    {
+     "w": 10,
+     "who": "yank",
+     "expr": "smug"
+    },
+    {
+     "w": 16,
+     "who": "brit",
+     "expr": "shocked"
+    },
+    {
+     "w": 16,
+     "who": "yank",
+     "expr": "shocked"
+    }
+   ]
+  },
+  {
+   "id": "knights",
+   "start_word": 20,
+   "set": "field",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "horse2",
+     "type": "horse",
+     "x": 820,
+     "y": 1960,
+     "scale": 0.65,
+     "z": 0.9,
+     "dir": -1,
+     "torso": "#5a4a4a"
+    },
+    {
+     "id": "knight2",
+     "type": "knight",
+     "x": 826,
+     "y": 1798,
+     "scale": 0.54,
+     "z": 0.9,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "sit",
+     "expr": "neutral",
+     "torso": "#5a5a6a",
+     "accent": "#2a4f8a",
+     "shadow": false
+    },
+    {
+     "id": "horse1",
+     "type": "horse",
+     "x": 320,
+     "y": 2000,
+     "scale": 0.7,
+     "z": 0.9,
+     "dir": 1
+    },
+    {
+     "id": "knight1",
+     "type": "knight",
+     "x": 313,
+     "y": 1825,
+     "scale": 0.58,
+     "z": 0.9,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "sit",
+     "expr": "smug",
+     "shadow": false
+    }
+   ],
+   "keys": [
+    {
+     "w": 20,
+     "frame": [
+      570,
+      1680,
+      1560
+     ]
+    },
+    {
+     "w": 28,
+     "frame": [
+      313,
+      1600,
+      850
+     ]
+    },
+    {
+     "w": 33,
+     "frame": [
+      330,
+      1680,
+      1050
+     ]
+    },
+    {
+     "w": 44,
+     "frame": [
+      570,
+      1680,
+      1560
+     ]
+    },
+    {
+     "w": 48,
+     "frame": [
+      826,
+      1600,
+      850
+     ]
+    },
+    {
+     "w": 58,
+     "frame": [
+      570,
+      1680,
+      1560
+     ]
+    },
+    {
+     "w": 65,
+     "frame": [
+      570,
+      1680,
+      1560
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 28,
+     "who": "knight1",
+     "expr": "neutral"
+    },
+    {
+     "w": 44,
+     "who": "knight2",
+     "expr": "angry"
+    },
+    {
+     "w": 58,
+     "who": "knight1",
+     "expr": "sly"
+    },
+    {
+     "w": 65,
+     "who": "knight1",
+     "expr": "happy"
+    },
+    {
+     "w": 65,
+     "who": "knight2",
+     "expr": "deadpan"
+    }
+   ],
+   "set_args": {
+    "grass": "#6a9a3e"
+   }
+  },
+  {
+   "id": "britain",
+   "start_word": 69,
+   "set": "castle_hall",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.2,
+     "dir": 1,
+     "pose": "hold",
+     "expr": "happy",
+     "hold": "bigsign:KEEP LEFT"
+    }
+   ],
+   "keys": [
+    {
+     "w": 69,
+     "frame": [
+      520,
+      1300,
+      1300
+     ]
+    },
+    {
+     "w": 73,
+     "frame": "king:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 73,
+     "who": "king",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "america",
+   "start_word": 76,
+   "set": "desert_rails",
+   "mood": "day",
+   "cast": [
+    {
+     "id": "wagon",
+     "type": "wagon",
+     "x": 260,
+     "y": 1900,
+     "scale": 0.5,
+     "z": 0.98,
+     "dir": 1,
+     "pose": "walk"
+    },
+    {
+     "id": "horseA",
+     "type": "horse",
+     "x": 560,
+     "y": 1900,
+     "scale": 0.55,
+     "z": 0.98,
+     "dir": 1,
+     "pose": "walk"
+    },
+    {
+     "id": "driver",
+     "type": "soldier",
+     "x": 555,
+     "y": 1762,
+     "scale": 0.46,
+     "z": 0.98,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "sit",
+     "expr": "neutral",
+     "torso": "#a8603a",
+     "pants": "#5a4030",
+     "parts": [
+      "collar",
+      "belt"
+     ],
+     "shadow": false
+    },
+    {
+     "id": "horseB",
+     "type": "horse",
+     "x": 820,
+     "y": 1900,
+     "scale": 0.55,
+     "z": 0.98,
+     "dir": 1,
+     "pose": "walk",
+     "saddle": false
+    }
+   ],
+   "keys": [
+    {
+     "w": 76,
+     "frame": [
+      540,
+      1400,
+      1900
+     ]
+    },
+    {
+     "w": 82,
+     "frame": [
+      300,
+      1660,
+      1000
+     ]
+    },
+    {
+     "w": 87,
+     "frame": [
+      690,
+      1650,
+      1100
+     ]
+    },
+    {
+     "w": 91,
+     "frame": [
+      560,
+      1620,
+      1000
+     ]
+    },
+    {
+     "w": 97,
+     "frame": [
+      555,
+      1600,
+      850
+     ]
+    },
+    {
+     "w": 107,
+     "frame": [
+      600,
+      1620,
+      1000
+     ]
+    },
+    {
+     "w": 114,
+     "frame": [
+      555,
+      1600,
+      850
+     ]
+    },
+    {
+     "w": 127,
+     "frame": [
+      680,
+      1550,
+      1500
+     ]
+    },
+    {
+     "w": 134,
+     "frame": [
+      640,
+      1450,
+      1800
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 97,
+     "who": "driver",
+     "expr": "smug"
+    },
+    {
+     "w": 114,
+     "who": "driver",
+     "expr": "shocked"
+    },
+    {
+     "w": 127,
+     "who": "wagon",
+     "x": 400,
+     "dur": 1.6
+    },
+    {
+     "w": 127,
+     "who": "horseA",
+     "x": 700,
+     "dur": 1.6
+    },
+    {
+     "w": 127,
+     "who": "driver",
+     "x": 695,
+     "dur": 1.6,
+     "expr": "happy"
+    },
+    {
+     "w": 127,
+     "who": "horseB",
+     "x": 960,
+     "dur": 1.6
+    }
+   ],
+   "set_args": {
+    "rails": false
+   }
+  },
+  {
+   "id": "napoleon",
+   "start_word": 138,
+   "set": "paris",
+   "mood": "night",
+   "cast": [
+    {
+     "id": "emperor",
+     "type": "emperor",
+     "x": 200,
+     "y": 1720,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "smug"
+    }
+   ],
+   "keys": [
+    {
+     "w": 138,
+     "frame": [
+      620,
+      620,
+      1100
+     ]
+    },
+    {
+     "w": 141,
+     "frame": "emperor:full"
+    },
+    {
+     "w": 149,
+     "frame": "emperor"
+    },
+    {
+     "w": 153,
+     "frame": "emperor:face"
+    },
+    {
+     "w": 158,
+     "frame": "emperor"
+    }
+   ],
+   "acts": [
+    {
+     "w": 141,
+     "who": "emperor",
+     "x": 600,
+     "dur": 3.0
+    },
+    {
+     "w": 158,
+     "who": "emperor",
+     "pose": "hold",
+     "hold": "bigsign:KEEP RIGHT",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "law",
+   "start_word": 163,
+   "set": "castle_hall",
+   "mood": "interior",
+   "cast": [
+    {
+     "id": "king",
+     "type": "king",
+     "x": 540,
+     "y": 1640,
+     "scale": 1.15,
+     "z": 1.0,
+     "face": 0.2,
+     "dir": 1,
+     "pose": "arms_crossed",
+     "expr": "smug"
+    }
+   ],
+   "keys": [
+    {
+     "w": 163,
+     "frame": "king:face"
+    },
+    {
+     "w": 168,
+     "frame": [
+      520,
+      1300,
+      1300
+     ]
+    }
+   ],
+   "acts": [
+    {
+     "w": 164,
+     "who": "king",
+     "expr": "laughing"
+    },
+    {
+     "w": 172,
+     "who": "king",
+     "pose": "hold",
+     "hold": "bigsign:LAW: KEEP LEFT",
+     "expr": "happy"
+    }
+   ]
+  },
+  {
+   "id": "explain",
+   "start_word": 179,
+   "set": "street",
+   "mood": "golden",
+   "calm": true,
+   "bloom": 0.7,
+   "cast": [
+    {
+     "id": "knight",
+     "type": "knight",
+     "x": 230,
+     "y": 1700,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": 0.3,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral"
+    },
+    {
+     "id": "driver",
+     "type": "soldier",
+     "x": 540,
+     "y": 1710,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": 0.0,
+     "pose": "stand",
+     "expr": "neutral",
+     "torso": "#a8603a",
+     "pants": "#5a4030",
+     "parts": [
+      "collar",
+      "belt"
+     ]
+    },
+    {
+     "id": "emperor",
+     "type": "emperor",
+     "x": 850,
+     "y": 1700,
+     "scale": 1.0,
+     "z": 1.0,
+     "face": -0.3,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 179,
+     "frame": [
+      540,
+      1350,
+      1500
+     ]
+    },
+    {
+     "w": 191,
+     "frame": [
+      540,
+      1400,
+      1300
+     ]
+    },
+    {
+     "w": 200,
+     "frame": "knight:face"
+    },
+    {
+     "w": 201,
+     "frame": "driver:face"
+    },
+    {
+     "w": 202,
+     "frame": "emperor:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 181,
+     "who": "knight",
+     "pose": "shrug"
+    },
+    {
+     "w": 181,
+     "who": "driver",
+     "pose": "shrug"
+    },
+    {
+     "w": 181,
+     "who": "emperor",
+     "pose": "shrug"
+    },
+    {
+     "w": 200,
+     "who": "knight",
+     "expr": "smug"
+    },
+    {
+     "w": 201,
+     "who": "driver",
+     "expr": "smug"
+    },
+    {
+     "w": 202,
+     "who": "emperor",
+     "expr": "smug"
+    }
+   ]
+  },
+  {
+   "id": "ending",
+   "start_word": 203,
+   "set": "street",
+   "mood": "sunset",
+   "calm": true,
+   "cast": [
+    {
+     "id": "truck",
+     "type": "truck",
+     "x": 700,
+     "y": 1600,
+     "scale": 0.5,
+     "z": 1.0,
+     "dir": -1,
+     "torso": "#c8343c"
+    },
+    {
+     "id": "commuter",
+     "type": "worker",
+     "x": 330,
+     "y": 1740,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": 0.4,
+     "dir": 1,
+     "pose": "stand",
+     "expr": "neutral",
+     "prop": "mug"
+    },
+    {
+     "id": "knight",
+     "type": "knight",
+     "x": 820,
+     "y": 1760,
+     "scale": 1.1,
+     "z": 1.0,
+     "face": -0.4,
+     "dir": -1,
+     "pose": "stand",
+     "expr": "neutral"
+    }
+   ],
+   "keys": [
+    {
+     "w": 203,
+     "frame": [
+      560,
+      1350,
+      1600
+     ]
+    },
+    {
+     "w": 207,
+     "frame": "commuter"
+    },
+    {
+     "w": 214,
+     "frame": [
+      580,
+      1400,
+      1350
+     ]
+    },
+    {
+     "w": 216,
+     "frame": "knight"
+    },
+    {
+     "w": 219,
+     "frame": "knight:face"
+    }
+   ],
+   "acts": [
+    {
+     "w": 214,
+     "who": "commuter",
+     "expr": "shocked"
+    },
+    {
+     "w": 216,
+     "who": "knight",
+     "pose": "point",
+     "expr": "smug"
+    }
+   ]
+  }
+ ]
+}
